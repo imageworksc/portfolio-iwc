@@ -181,7 +181,7 @@
     ["KMI logo and badge", "Logo and certification badge for a knowledge management institute.", "kmi-logo.html", "assets/works/kmi-logo.jpg"]
   ];
   const socialProjects = [
-    ["Ziplyft social media", "Instagram carousels and posts for Silk Vision's Ziplyft launch.", "ziplyft-social.html", "assets/works/ziplyft-social.jpg"]
+    ["Ziplyft social media", "Instagram carousels and posts for Silk Vision's Ziplyft launch.", "ziplyft-social.html", "assets/works/ziplyft-social.jpg?v=2"]
   ];
   const projects = [
     ["Crown Point Construction", "Homepage for a St. Petersburg general contractor.", "option-9.html", "assets/works/crown-point.jpg"],
