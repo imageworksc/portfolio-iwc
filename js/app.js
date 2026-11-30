@@ -35,15 +35,15 @@
   const PROJECT_PAGES = "https://imageworksc.github.io/individual-portfolio/";
   // Each card is labelled by what the work is, then whose: "Homepage – Client".
   const webProjects = [
-    ["Homepage – Crown Point Construction", "Homepage for a St. Petersburg general contractor.", "option-9.html", "assets/works/crown-point.jpg?v=3"],
-    ["Homepage – Atlantic Sun Control", "Homepage for a window film installer.", "atlantic-sun-control.html", "assets/works/atlantic-sun-control.jpg?v=3"],
-    ["Webpages – Silk Vision", "Ziplyft and entropion pages for an eye surgery center.", "silk-vision.html", "assets/works/silk-vision.jpg?v=3"],
-    ["Homepage – Casey Margenau", "Homepage for a luxury real estate agent.", "casey-margenau.html", "assets/works/casey-margenau.jpg?v=3"],
-    ["Homepage – Mason Dixon", "Homepage for an animal emergency hospital.", "mason-dixon.html", "assets/works/mason-dixon.jpg?v=3"],
-    ["Homepage – Highbrow Magazine", "Homepage for an arts and culture magazine.", "highbrow-magazine.html", "assets/works/highbrow-magazine.jpg?v=3"],
-    ["Homepage – Barr Group", "Homepage for an expert witness firm.", "barr-group.html", "assets/works/barr-group.jpg?v=3"],
-    ["Homepage – WSSA", "Homepage for the Wine & Spirits Shippers Association.", "wssa.html", "assets/works/wssa.jpg?v=3"],
-    ["Homepage – St. Michael’s", "Homepage for a back office services firm.", "st-michaels.html", "assets/works/st-michaels.jpg?v=3"]
+    ["Homepage – Crown Point Construction", "Homepage for a St. Petersburg general contractor.", "option-9.html", "assets/works/crown-point.jpg?v=4"],
+    ["Homepage – Atlantic Sun Control", "Homepage for a window film installer.", "atlantic-sun-control.html", "assets/works/atlantic-sun-control.jpg?v=4"],
+    ["Webpages – Silk Vision", "Ziplyft and entropion pages for an eye surgery center.", "silk-vision.html", "assets/works/silk-vision.jpg?v=4"],
+    ["Homepage – Casey Margenau", "Homepage for a luxury real estate agent.", "casey-margenau.html", "assets/works/casey-margenau.jpg?v=4"],
+    ["Homepage – Mason Dixon", "Homepage for an animal emergency hospital.", "mason-dixon.html", "assets/works/mason-dixon.jpg?v=4"],
+    ["Homepage – Highbrow Magazine", "Homepage for an arts and culture magazine.", "highbrow-magazine.html", "assets/works/highbrow-magazine.jpg?v=4"],
+    ["Homepage – Barr Group", "Homepage for an expert witness firm.", "barr-group.html", "assets/works/barr-group.jpg?v=4"],
+    ["Homepage – WSSA", "Homepage for the Wine & Spirits Shippers Association.", "wssa.html", "assets/works/wssa.jpg?v=4"],
+    ["Homepage – St. Michael’s", "Homepage for a back office services firm.", "st-michaels.html", "assets/works/st-michaels.jpg?v=4"]
   ];
   const brandProjects = [
     ["Logo – Crown Point Construction", "Logo redesign for a St. Petersburg general contractor.", "crown-point-logo.html", "assets/works/crown-point-logo.jpg"],
