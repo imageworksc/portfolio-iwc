@@ -167,11 +167,17 @@
     "assets/works/img26.webp", "assets/works/img27.webp", "assets/works/img28.jpg", "assets/works/img29.png", "assets/works/img30.jpg"
   ];
 
-  // The real work: one page per project, each with the site itself running
-  // inside it, served from the individual-portfolio repo. Title, line, the
-  // page, and a screenshot of the site's homepage. Listed in the order the
-  // pages' own "Next project" links walk them.
+  // The real work: one page per project, served from the individual-portfolio
+  // repo. Title, line, the page, and its card image. Listed in the order the
+  // pages' own "Next project" links walk them: the sites, each running inside
+  // its page, then the branding.
   const PROJECT_PAGES = "https://imageworksc.github.io/individual-portfolio/";
+  const brandProjects = [
+    ["Crown Point logo", "Logo redesign for a St. Petersburg general contractor.", "crown-point-logo.html", "assets/works/crown-point-logo.jpg"],
+    ["Silk Vision logo", "Logo and palette for an eye surgery center.", "silk-vision-logo.html", "assets/works/silk-vision-logo.jpg"],
+    ["WSSA logo", "Logo and palette for the Wine & Spirits Shippers Association.", "wssa-logo.html", "assets/works/wssa-logo.jpg"],
+    ["Silk Vision ads", "Spanish-language social ad campaign, three layouts.", "silk-vision-ads.html", "assets/works/silk-vision-ads.jpg"]
+  ];
   const projects = [
     ["Crown Point Construction", "Homepage for a St. Petersburg general contractor.", "option-9.html", "assets/works/crown-point.jpg"],
     ["Atlantic Sun Control", "Homepage for a window film installer.", "atlantic-sun-control.html", "assets/works/atlantic-sun-control.jpg"],
@@ -195,9 +201,13 @@
     });
     return out;
   }
-  const projectCards = projects.map(function (p) {
-    return { sub: "Websites", title: p[0], desc: p[1], url: PROJECT_PAGES + p[2], image: p[3], img: true, play: false, cta: "View project" };
-  });
+  function projectCard(sub) {
+    return function (p) {
+      return { sub: sub, title: p[0], desc: p[1], url: PROJECT_PAGES + p[2], image: p[3], img: true, play: false, cta: "View project" };
+    };
+  }
+  const projectCards = projects.map(projectCard("Websites"));
+  const brandProjectCards = brandProjects.map(projectCard("Branding"));
   const brandingCardsAll = buildCards(brandingData);
   const webCardsAll = buildCards(webData);
   const socialCardsAll = buildCards(socialData);
@@ -214,7 +224,7 @@
 
   // Interleave the three lists into one ungrouped grid, with the projects
   // ahead of it.
-  const allCards = projectCards.slice();
+  const allCards = projectCards.concat(brandProjectCards);
   const sets = [brandingCardsAll, webCardsAll, socialCardsAll];
   const maxLen = Math.max(brandingCardsAll.length, webCardsAll.length, socialCardsAll.length);
   for (let i = 0; i < maxLen; i++) {
@@ -222,8 +232,9 @@
       if (sets[k][i]) allCards.push(sets[k][i]);
     }
   }
-  // and ahead of the web set's own cards
+  // and ahead of each set's own cards
   webCardsAll.unshift.apply(webCardsAll, projectCards);
+  brandingCardsAll.unshift.apply(brandingCardsAll, brandProjectCards);
 
   /* ---------- svg snippets ---------- */
   const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
