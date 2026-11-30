@@ -4,10 +4,10 @@
    The sheet runs in the order the page does, so a section here is the section
    you are looking at on screen:
 
-     TOKENS          brand colour and the type scale
-     BASE            reset, document ground, body type
-     BUTTON          the one shared control primitive
-     PAGE WASH       the coloured ground behind the top of the document
+     DRUPAL          what keeps the page the same inside the site's theme
+     TOKENS          brand colour, the type scale, shape and easing
+     BASE            the scope's own ground and type, and the element reset
+     WASH            the coloured ground behind the top of the page
      HERO            headline and description
      FILTER          the segmented control
      SECTIONS        the shell each tab renders into
@@ -15,398 +15,414 @@
      PROGRESSIVE     the bottom fade and the reveal as the grid fills
      ENTRANCE        what moves on load and on changing tab
      CTA             the closing band
-     RESPONSIVE      the three widths where something has to give
+     RESPONSIVE      the widths where something has to give
+     LARGE SCREENS   QHD, 4K and 5K
 
-   Nothing here is written from app.js except two measurements — the position
-   and width of the filter's fill, which depend on the rendered label widths
-   and so cannot be known ahead of time. Every rule lives in this file. */
+   Everything is prefixed pf- (classes, ids, custom properties, keyframes),
+   sizes are in px, and nothing is written from app.js except two
+   measurements — the position and width of the filter's fill. */
+
+/* ===== DRUPAL =====
+   The page is pasted into the .field--name-field-html-code field of the
+   imageworkscreative.com theme (Bootstrap 3 plus the theme's own CSS);
+   index.html wraps it in a stand-in of that field, so staging matches.
+
+   - The theme sets html { font-size: 10px }: every size here is px.
+   - It defines --navy, --green and --blue on the field and styles .btn,
+     .lead, .wrap, .hidden and friends: every name of ours is prefixed.
+   - Element rules sit inside :where(.pf-scope) (BASE), so they never reach
+     the site's header and footer, and add no specificity.
+   - #pf-main clears the theme's floats and carries html-wrapper, the theme's
+     opt-out for its link and list rules. Never id="main" or the class
+     "section": the theme caps both at 975–1000px. */
+
+/* Staging only: Drupal's body has no margin already. */
+body:has(#pf-main) { margin: 0; }
+
+/* The theme hides the field's horizontal overflow, which would also stop the
+   sticky fade under the grid. clip keeps the overflow cut without making the
+   field a scroll container. */
+.field--name-field-html-code:has(> #pf-main) { overflow-x: clip; }
+
+#pf-main {
+  clear: both;
+  width: 100%;
+  /* the containing block for the wash, which paints behind the content but
+     above this ground: isolation keeps its z-index inside the page */
+  position: relative;
+  isolation: isolate;
+}
 
 /* ===== TOKENS ===== */
-:root {
-  --navy: #143C66;
-  --navy-deep: #0F2E4F;
-  --blue: #1266B5;
-  --green: #80C34A;
-  --green-dark: #5A9E2F;
-  --ink: #333E46;
-  --muted: #4A5E72;
-  --muted-2: #7C8CA0;
-  --card-bg: #EDF1F7;
+.pf-scope {
+  --pf-navy: #143c66;
+  --pf-blue: #1266b5;
+  --pf-green: #80c34a;
+  --pf-ink: #333e46;
+  --pf-muted: #4a5e72;
+  --pf-card-bg: #edf1f7;
+  --pf-white: #fff;
 
-  /* ---- type, taken from the branding page ----
-     Its own scale, and the sizes its TYPE SCALE block settles on after it:
-     a 48px headline, 38px section heads, 18px lead copy. */
-  --step-0: clamp(15.5px, .25vw + 15px, 17px);   /* body */
-  --step-1: 18px;                                /* lead and hero copy */
-  --step-2: clamp(26px, 3vw, 38px);              /* section heads */
-  --step-3: clamp(32px, 4.2vw, 48px);            /* the page headline */
-  --step-sm: 14px;                               /* chips, labels, small ui */
+  /* type, taken from the branding page: a 48px headline, 38px section
+     heads, 18px lead copy */
+  --pf-step-0: clamp(15.5px, .25vw + 15px, 17px);   /* body */
+  --pf-step-1: 18px;                                /* lead and hero copy */
+  --pf-step-2: clamp(26px, 3vw, 38px);              /* section heads */
+  --pf-step-3: clamp(32px, 4.2vw, 48px);            /* the page headline */
+  --pf-step-sm: 14px;                               /* labels, small ui */
 
-  /* Shape, from the branding page: it squares its buttons at 2px. The filter
-     and the closing button take that corner; the cards keep their own. */
-  --r: 2px;
+  /* the branding page squares its buttons at 2px; the cards keep 8px */
+  --pf-r: 2px;
+  --pf-r-card: 8px;
 
-  /* The closing band's ground, the same gradient the branding page uses. */
-  --cta-band: linear-gradient(135deg, #1266b5, #0a2c4d);
-  --ease: cubic-bezier(.16, .84, .44, 1);
+  --pf-cta-band: linear-gradient(135deg, #1266b5, #0a2c4d);
+  --pf-ease: cubic-bezier(.16, .84, .44, 1);
+  --pf-ease-out: cubic-bezier(.2, .75, .25, 1);
+  --pf-ease-slide: cubic-bezier(.2, .7, .3, 1);
 }
 
 /* ===== BASE ===== */
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-/* The white belongs to the root, not to the body: a background on the body is
-   painted as an ordinary block background, which would cover the wash sitting
-   behind it. */
-html { background: #ffffff; }
-body {
+.pf-scope {
+  margin: 0;
+  background: var(--pf-white);
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: var(--step-0);
+  font-size: var(--pf-step-0);
+  font-weight: 400;
   line-height: 1.65;
-  color: var(--ink);
+  color: var(--pf-ink);
   -webkit-font-smoothing: antialiased;
-  /* the containing block for the wash behind the top of the page */
-  position: relative;
-}
-a { color: var(--navy); text-decoration: none; }
-a:hover { color: var(--green); }
-img { max-width: 100%; }
-
-/* ===== BUTTON =====
-   Lifts and brightens as the branding page's does, on its easing. */
-.iw-btn {
-  cursor: pointer;
-  transition: transform .25s var(--ease), background-color .25s ease,
-              border-color .25s ease, box-shadow .25s ease, color .25s ease,
-              filter .25s ease;
-}
-.iw-btn:hover { filter: brightness(1.04); transform: translateY(-3px); box-shadow: 0 4px 12px rgba(20,40,80,.18); }
-.iw-btn:active { transform: translateY(-1px); }
-@media (prefers-reduced-motion: reduce) {
-  .iw-btn { transition: filter .25s ease, box-shadow .25s ease; }
-  .iw-btn:hover, .iw-btn:active { transform: none; }
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ===== PAGE WASH =====
-   The ground, carried over from the branding page.
-   One element per wash, moved by transform: separate clocks and separate
-   directions, so they drift apart and come back together rather than sliding
-   as one sheet. Pale on purpose — on a light ground anything stronger stops
-   reading as light and starts reading as decoration.
+/* Undo the theme's element styles inside the page only. */
+:where(.pf-scope) :is(h1, h2, h3, p, ul, ol, li, figure) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+:where(.pf-scope) *,
+:where(.pf-scope) *::before,
+:where(.pf-scope) *::after { box-sizing: border-box; }
+:where(.pf-scope) a { color: inherit; text-decoration: none; }
+:where(.pf-scope) a:is(:hover, :focus) { text-decoration: none; }
+/* Bootstrap rings every focused link, mouse clicks included; keep the ring
+   for the keyboard only. */
+.pf-scope a:focus:not(:focus-visible) { outline: 0; }
+:where(.pf-scope) img { display: block; max-width: 100%; }
+:where(.pf-scope) button { font: inherit; }
 
-   The layer belongs to the page, not to the hero. Held inside the hero it had
-   to end where the hero ends, and the washes had to be shrunk to fit a box a
-   quarter the height of the one they were drawn for. Sitting behind the top of
-   the document instead, they keep the sizes they have on the branding page and
-   the colour runs on through the filter row and into the first rows of work,
-   going out on its own rather than against an edge.
-
-   It is the height of that original box and starts at the top of the document,
-   which is now also the top of the hero — the nav that used to stand there is
-   gone — so the composition meets the headline exactly as it does there. Every
-   surface it passes under is transparent; the white behind it is the root's. */
-.page-wash {
+/* ===== WASH =====
+   The ground, carried over from the branding page: three washes of brand
+   colour, each on its own heading and its own clock, moved by transform so
+   they drift apart and come back together rather than sliding as one sheet.
+   Pale on purpose — on a light ground anything stronger reads as decoration.
+   It sits behind the whole top of the page rather than inside the hero, so
+   the colour runs on through the filter and into the first rows of work. */
+.pf-wash {
   position: absolute; top: 0; left: 0; right: 0; height: 1040px;
   z-index: -1; overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 52%, transparent 88%);
   mask-image: linear-gradient(180deg, #000 0, #000 52%, transparent 88%);
 }
-.page-wash span { position: absolute; left: 50%; will-change: transform; }
+.pf-wash span { position: absolute; left: 50%; will-change: transform; }
 /* green: opens top-left over the headline and runs down to the right */
-.page-wash__g {
+.pf-wash__g {
   inline-size: 1015px; block-size: 830px; margin-left: -987px; top: -315px;
   background: radial-gradient(closest-side ellipse at center, rgba(128,195,74,.24), rgba(128,195,74,0) 100%);
-  animation: washG 71s linear infinite;
+  animation: pfWashG 71s linear infinite;
 }
 /* brand blue: opens top-right and runs the other way */
-.page-wash__b {
+.pf-wash__b {
   inline-size: 1090px; block-size: 910px; margin-left: -75px; top: -295px;
   background: radial-gradient(closest-side ellipse at center, rgba(18,102,181,.21), rgba(18,102,181,0) 100%);
-  animation: washB 97s linear infinite;
+  animation: pfWashB 97s linear infinite;
 }
-/* sky: the low one, and the one that carries the colour down into the work.
-   Slowest and widest. */
-.page-wash__s {
+/* sky: the low one, which carries the colour down into the work */
+.pf-wash__s {
   inline-size: 1170px; block-size: 860px; margin-left: -545px; top: 200px;
   background: radial-gradient(closest-side ellipse at center, rgba(46,140,214,.21), rgba(46,140,214,0) 100%);
-  animation: washS 127s linear infinite;
+  animation: pfWashS 127s linear infinite;
 }
-/* A sheen crossing the surface, the way light moves over one. It rides inside
-   the wash layer so it fades out under the same mask as everything else. */
-.page-wash::after {
+/* a sheen crossing the surface, under the same mask as the washes */
+.pf-wash::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(102deg,
     rgba(255,255,255,0) 30%, rgba(255,255,255,.34) 50%, rgba(255,255,255,0) 70%);
   background-repeat: no-repeat; background-size: 260% 100%;
-  animation: washSheen 47s ease-in-out infinite;
+  animation: pfWashSheen 47s ease-in-out infinite;
 }
-/* Vertical only: each wash rises and falls in its own place and none of them
-   travels across the one beside it. Four waypoints read as something
-   wandering; the periods share no useful factor. */
-@keyframes washG {
-  0%   { transform: translate3d(0, 0, 0); }
-  25%  { transform: translate3d(0, 22%, 0); }
-  50%  { transform: translate3d(0, 6%, 0); }
-  75%  { transform: translate3d(0, -14%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+/* Vertical only: each wash rises and falls in its own place. The periods
+   share no useful factor, so the composition never repeats exactly. */
+@keyframes pfWashG {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(0, 22%, 0); }
+  50%      { transform: translate3d(0, 6%, 0); }
+  75%      { transform: translate3d(0, -14%, 0); }
 }
-@keyframes washB {
-  0%   { transform: translate3d(0, 0, 0); }
-  25%  { transform: translate3d(0, 26%, 0); }
-  50%  { transform: translate3d(0, -8%, 0); }
-  75%  { transform: translate3d(0, -24%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+@keyframes pfWashB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(0, 26%, 0); }
+  50%      { transform: translate3d(0, -8%, 0); }
+  75%      { transform: translate3d(0, -24%, 0); }
 }
-@keyframes washS {
-  0%   { transform: translate3d(0, 0, 0); }
-  25%  { transform: translate3d(0, -18%, 0); }
-  50%  { transform: translate3d(0, 10%, 0); }
-  75%  { transform: translate3d(0, 20%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+@keyframes pfWashS {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(0, -18%, 0); }
+  50%      { transform: translate3d(0, 10%, 0); }
+  75%      { transform: translate3d(0, 20%, 0); }
 }
-@keyframes washSheen {
+@keyframes pfWashSheen {
   0%, 100% { background-position: 124% 0; }
   50%      { background-position: -24% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-wash span, .page-wash::after { animation: none !important; }
+  .pf-wash span, .pf-wash::after { animation: none; }
 }
 
-/* ===== HERO =====
-   The nav used to hold 72px above the headline. With it gone the hero opens
-   the document, so it takes that room back as padding of its own. */
-.iw-hero { position: relative; }
-.iw-hero .inner {
-  position: relative; z-index: 2; padding: clamp(72px, 9vw, 116px) 24px 32px;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
+/* ===== HERO ===== */
+.pf-hero__in {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  padding: clamp(72px, 9vw, 116px) 24px 32px;
+  text-align: center;
 }
-/* Set as the branding page sets its hero: the same clamp, leading and
-   tracking. Its copy runs at 18px over 1.75 against a 720px measure. */
-.iw-hero h1 { margin: 0; font-weight: 800; font-size: var(--step-3); line-height: 1.12; letter-spacing: -.8px; color: var(--blue); }
-/* balance evens the two lines out. Left to normal wrapping the first ran the
-   full measure and the second held four words, which under a centred headline
-   reads as a mistake rather than a shape. Where it isn't supported the text
-   simply wraps as before. */
-.iw-hero p {
-  margin: 16px 0 0; max-width: 720px;
-  font-weight: 400; font-size: var(--step-1); line-height: 1.75; color: var(--muted);
+.pf-hero__title {
+  font-weight: 800; font-size: var(--pf-step-3); line-height: 1.12; letter-spacing: -.8px;
+  color: var(--pf-blue);
+}
+/* balance evens the two lines out under the centred headline */
+.pf-hero__lead {
+  max-width: 720px; margin-top: 16px;
+  font-size: var(--pf-step-1); line-height: 1.75; color: var(--pf-muted);
   text-wrap: balance;
 }
 
-/* ===== FILTER: SEGMENTED CONTROL =====
-   The row is transparent, like the hero and the sections: the wash is behind
-   all three, and a white ground here would cut it off at the fold. The control
-   itself is the one surface that sits on top of the colour, so it is a frosted
-   white rather than a solid one — the wash still reads underneath it.
+/* ===== FILTER =====
+   Four segments in one frosted track, with a single fill that slides to the
+   chosen one. The fill is placed from measurement in app.js, because the
+   labels are different lengths and no stylesheet can know where it goes. */
+.pf-filter { padding: 8px 16px 36px; }
+.pf-filter__row { display: flex; justify-content: center; }
 
-   Four segments in one track, with a single fill that slides to whichever is
-   chosen. The fill is placed from measurement in app.js, because the labels
-   are different lengths and no stylesheet can know where it belongs. */
-/* Close under the copy and well clear of the grid, so it reads as the head of
-   the work rather than as something floating between the two. The gap above is
-   this padding plus the hero's own foot; the one below adds the section's
-   24px. */
-.iw-filter { padding: 8px 16px 36px; }
-.iw-filter-row { display: flex; justify-content: center; }
-
-.iw-seg {
+.pf-seg {
   position: relative; display: inline-flex; align-items: center; gap: 2px;
-  max-width: 100%; padding: 5px; border-radius: var(--r);
+  max-width: 100%; padding: 5px; border-radius: var(--pf-r);
   background: rgba(255,255,255,.66);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   box-shadow: inset 0 0 0 1px rgba(20,60,102,.10), 0 2px 10px rgba(9,40,80,.05);
   /* narrow screens: the track scrolls rather than breaking into two rows */
   overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
-.iw-seg::-webkit-scrollbar { display: none; }
+.pf-seg::-webkit-scrollbar { display: none; }
 
-.iw-seg__fill {
+.pf-seg__fill {
   position: absolute; top: 5px; bottom: 5px; left: 0;
-  width: var(--fill-w, 0); transform: translateX(var(--fill-x, 0));
-  border-radius: var(--r); background: var(--navy);
-  /* kept inside the track's 5px padding: the scroll fallback below clips
-     anything that reaches past it */
+  width: var(--pf-fill-w, 0); transform: translateX(var(--pf-fill-x, 0));
+  border-radius: var(--pf-r); background: var(--pf-navy);
   box-shadow: 0 1px 3px rgba(20,60,102,.28);
   pointer-events: none;
   transition: background .25s ease, box-shadow .25s ease;
 }
-/* The first placement is a jump, not a move: the fill starts at no width, and
-   growing into position would read as the control assembling itself. app.js
-   turns the sliding on a frame later, once it is already under a segment. */
-.iw-seg.is-live .iw-seg__fill {
-  transition: transform .44s cubic-bezier(.2,.7,.3,1), width .44s cubic-bezier(.2,.7,.3,1),
+/* The first placement is a jump, not a move: app.js turns the sliding on a
+   frame later, once the fill already sits under a segment. */
+.pf-seg.is-live .pf-seg__fill {
+  transition: transform .44s var(--pf-ease-slide), width .44s var(--pf-ease-slide),
               background .25s ease, box-shadow .25s ease;
 }
-/* Hovering the chosen segment answers on the fill itself — it cannot be
-   reached from the segment, which is a later sibling, so the track is asked
-   whether it holds a hovered active segment. */
-.iw-seg:has(.iw-seg__btn.is-on:hover) .iw-seg__fill {
+/* hovering the chosen segment answers on the fill itself */
+.pf-seg:has(.pf-seg__btn.is-on:hover) .pf-seg__fill {
   background: #1a5089;
   box-shadow: 0 3px 10px rgba(20,60,102,.34);
 }
 
-.iw-seg__btn {
+.pf-seg__btn {
   position: relative; z-index: 1; flex: 0 0 auto;
   display: inline-flex; align-items: center; gap: 8px;
-  appearance: none; -webkit-appearance: none; border: 0; background: transparent;
-  height: 44px; padding: 0 20px; border-radius: var(--r); cursor: pointer;
-  font: inherit; font-size: var(--step-sm); font-weight: 600; white-space: nowrap;
-  color: var(--muted);
+  height: 44px; padding: 0 20px;
+  appearance: none; -webkit-appearance: none; border: 0; border-radius: var(--pf-r);
+  background: transparent; cursor: pointer;
+  font-size: var(--pf-step-sm); font-weight: 600; line-height: 1; white-space: nowrap;
+  color: var(--pf-muted);
   transition: color .3s ease, background-color .25s ease, transform .18s ease;
 }
-/* The mark takes the label's colour, so it turns with it when the fill
-   arrives underneath. */
-.iw-seg__icon { display: block; flex-shrink: 0; transition: transform .3s cubic-bezier(.2,.7,.3,1); }
+/* the mark takes the label's colour, so it turns with it */
+.pf-seg__icon { display: block; flex-shrink: 0; transition: transform .3s var(--pf-ease-slide); }
 
-/* Hover on a segment that is not chosen: the ground it would take shows
-   faintly, so the pointer is answered by the shape the fill would land in
-   rather than by the label alone. The mark lifts with it. */
-.iw-seg__btn:hover { color: var(--navy); }
-.iw-seg__btn:not(.is-on):hover { background-color: rgba(20,60,102,.07); }
-.iw-seg__btn:hover .iw-seg__icon { transform: translateY(-1px) scale(1.09); }
-.iw-seg__btn:active { transform: scale(.97); }
+/* a segment that is not chosen shows faintly the ground it would take */
+.pf-seg__btn:hover { color: var(--pf-navy); }
+.pf-seg__btn:not(.is-on):hover { background-color: rgba(20,60,102,.07); }
+.pf-seg__btn:hover .pf-seg__icon { transform: translateY(-1px) scale(1.09); }
+.pf-seg__btn:active { transform: scale(.97); }
 
-/* Until app.js has measured, the fill has no width: the active label stays
-   navy so it is never white on nothing. */
-.iw-seg__btn.is-on { color: var(--navy); font-weight: 700; }
-.iw-seg.is-measured .iw-seg__btn.is-on { color: #fff; }
-.iw-seg__btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+/* until app.js has measured, the fill has no width: the chosen label stays
+   navy so it is never white on nothing */
+.pf-seg__btn.is-on { color: var(--pf-navy); font-weight: 700; }
+.pf-seg.is-measured .pf-seg__btn.is-on { color: var(--pf-white); }
+.pf-seg__btn:focus-visible { outline: 2px solid var(--pf-green); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  /* The colour and the tint stay — they are states, not motion. What goes is
-     everything that moves: the slide, the lift and the press. */
-  .iw-seg.is-live .iw-seg__fill { transition: transform 0s, width 0s, background .25s ease, box-shadow .25s ease; }
-  .iw-seg__btn, .iw-seg__icon { transition: color .3s ease, background-color .25s ease; }
-  .iw-seg__btn:hover .iw-seg__icon, .iw-seg__btn:active { transform: none; }
+  /* colour and tint are states, not motion: they stay */
+  .pf-seg.is-live .pf-seg__fill { transition: background .25s ease, box-shadow .25s ease; }
+  .pf-seg__btn, .pf-seg__icon { transition: color .3s ease, background-color .25s ease; }
+  .pf-seg__btn:hover .pf-seg__icon, .pf-seg__btn:active { transform: none; }
 }
 
-/* ===== SECTIONS =====
-   Every tab renders the same shell now that nothing stands between the filter
-   pills and the grid, so the two spacings that used to differ — the section's
-   top padding and the grid's top margin — are one value each. */
-.iw-section { padding: 24px 16px 96px; }
-.iw-wrap { width: 100%; max-width: 1160px; margin: 0 auto; }
-
-.iw-grid {
+/* ===== SECTIONS ===== */
+.pf-section { padding: 24px 16px 96px; }
+.pf-wrap { width: 100%; max-width: 1160px; margin: 0 auto; }
+.pf-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 368px));
-  gap: 28px; justify-content: center; text-align: left;
+  gap: 28px; justify-content: center;
 }
 
 /* ===== CARD =====
    The image, and under it what the work is and whose, always in view. The
    whole card is the link; under the pointer the image only zooms in a
-   little, inside its frame — no panel, no colour change. */
-.iw-card { display: block; width: 100%; max-width: 368px; color: inherit; text-decoration: none; }
-.iw-card .img {
-  position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--card-bg);
-  box-shadow: inset 0 0 0 1px rgba(20,60,102,0.04), 0 4px 20px 0 rgba(9,40,80,0.04);
+   little, inside its frame. Its colours are restated on hover and focus, or
+   the theme's a:hover would recolour the text. */
+.pf-card { display: block; width: 100%; max-width: 368px; }
+.pf-card,
+.pf-card:is(:hover, :focus) { color: inherit; }
+.pf-card:focus-visible { outline: 2px solid var(--pf-blue); outline-offset: 4px; border-radius: var(--pf-r-card); }
+
+.pf-card__img {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: var(--pf-r-card); background: var(--pf-card-bg);
+  box-shadow: inset 0 0 0 1px rgba(20,60,102,.04), 0 4px 20px 0 rgba(9,40,80,.04);
 }
-.iw-card .img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
-.iw-card:hover .img > img, .iw-card:focus-visible .img > img { transform: scale(1.04); }
-@media (prefers-reduced-motion: reduce) { .iw-card .img > img { transition: none; } .iw-card:hover .img > img, .iw-card:focus-visible .img > img { transform: none; } }
-.iw-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 8px; }
+.pf-card__img > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform .45s var(--pf-ease-slide);
+}
+.pf-card:is(:hover, :focus-visible) .pf-card__img > img { transform: scale(1.04); }
 
-.iw-play {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
-  display: flex; align-items: center; justify-content: center; width: 58px; height: 58px;
-  border-radius: 29px; background: rgba(255,255,255,0.95); box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+/* video work: a play badge over the image */
+.pf-card__play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px; border-radius: 29px;
+  background: rgba(255,255,255,.95); box-shadow: 0 6px 16px rgba(0,0,0,.25);
 }
 
-/* What the work is, then whose: an item head and its line, at the branding
-   page's sizes for the same pair. */
-.iw-card-title { margin-top: 14px; font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: -0.2px; color: var(--navy); }
-.iw-card-sub { margin-top: 2px; font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--muted); }
+/* what the work is, then whose */
+.pf-card__title { margin-top: 14px; font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: -.2px; color: var(--pf-navy); }
+.pf-card__sub { margin-top: 2px; font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--pf-muted); }
 
-/* ===== PROGRESSIVE WORKS (bottom fade + reveal-on-scroll) ===== */
-.iw-works { position: relative; }
-.iw-sentinel { height: 1px; width: 100%; }
-.iw-fade {
-  position: sticky; bottom: 0; height: 200px; margin-top: -200px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #ffffff 80%);
-  pointer-events: none; z-index: 4; opacity: 1; transition: opacity .45s ease;
+@media (prefers-reduced-motion: reduce) {
+  .pf-card__img > img { transition: none; }
+  .pf-card:is(:hover, :focus-visible) .pf-card__img > img { transform: none; }
 }
-.iw-fade.hidden { opacity: 0; }
-@keyframes iwCardIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
-.iw-card.reveal { animation: iwCardIn 1.05s cubic-bezier(.2,.75,.25,1) both; }
-/* The stagger, held here rather than written onto each card from app.js. The
-   grid fills in batches of nine (WORKS_STEP), so a card's place in its batch
-   is its place in the grid counted in nines — which is what nth-child says.
-   Change that batch size and these nine steps have to follow. */
-.iw-card.reveal:nth-child(9n+1) { animation-delay: 0ms; }
-.iw-card.reveal:nth-child(9n+2) { animation-delay: 130ms; }
-.iw-card.reveal:nth-child(9n+3) { animation-delay: 260ms; }
-.iw-card.reveal:nth-child(9n+4) { animation-delay: 390ms; }
-.iw-card.reveal:nth-child(9n+5) { animation-delay: 520ms; }
-.iw-card.reveal:nth-child(9n+6) { animation-delay: 650ms; }
-.iw-card.reveal:nth-child(9n+7) { animation-delay: 780ms; }
-.iw-card.reveal:nth-child(9n+8) { animation-delay: 910ms; }
-.iw-card.reveal:nth-child(9n+9) { animation-delay: 1040ms; }
-@media (prefers-reduced-motion: reduce) { .iw-card.reveal { animation: none !important; } }
 
-/* ===== ENTRANCE ANIMATION ===== */
-@keyframes iwRise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.iwh-in > * { animation: iwRise .7s cubic-bezier(.2,.75,.25,1) both; }
-.iwh-in > *:nth-child(1) { animation-delay: .05s; }
-.iwh-in > *:nth-child(2) { animation-delay: .16s; }
-.iw-section.enter { animation: iwRise .5s cubic-bezier(.2,.75,.25,1) both; }
-@media (prefers-reduced-motion: reduce) { .iwh-in > *, .iw-section.enter { animation: none !important; } }
+/* ===== PROGRESSIVE =====
+   Nine cards on first paint and nine more each time the sentinel comes into
+   view (app.js); a fade over the foot of the grid says there is more, and
+   goes once everything is in. */
+.pf-works { position: relative; }
+.pf-sentinel { height: 1px; width: 100%; }
+.pf-fade {
+  position: sticky; bottom: 0; z-index: 4;
+  height: 200px; margin-top: -200px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #fff 80%);
+  pointer-events: none; transition: opacity .45s ease;
+}
+.pf-fade.is-done { opacity: 0; }
+
+@keyframes pfCardIn {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.pf-card.is-revealing { animation: pfCardIn 1.05s var(--pf-ease-out) both; }
+/* The stagger is a card's place in its batch of nine (WORKS_STEP in
+   app.js), which is its place in the grid counted in nines. */
+.pf-card.is-revealing:nth-child(9n+2) { animation-delay: 130ms; }
+.pf-card.is-revealing:nth-child(9n+3) { animation-delay: 260ms; }
+.pf-card.is-revealing:nth-child(9n+4) { animation-delay: 390ms; }
+.pf-card.is-revealing:nth-child(9n+5) { animation-delay: 520ms; }
+.pf-card.is-revealing:nth-child(9n+6) { animation-delay: 650ms; }
+.pf-card.is-revealing:nth-child(9n+7) { animation-delay: 780ms; }
+.pf-card.is-revealing:nth-child(9n+8) { animation-delay: 910ms; }
+.pf-card.is-revealing:nth-child(9n+9) { animation-delay: 1040ms; }
+
+/* ===== ENTRANCE ===== */
+@keyframes pfRise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.pf-hero__in > * { animation: pfRise .7s var(--pf-ease-out) both; }
+.pf-hero__in > :nth-child(1) { animation-delay: .05s; }
+.pf-hero__in > :nth-child(2) { animation-delay: .16s; }
+.pf-section.is-entering { animation: pfRise .5s var(--pf-ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-card.is-revealing, .pf-hero__in > *, .pf-section.is-entering { animation: none; }
+}
 
 /* ===== CTA =====
-   The branding page's closing band, tone for tone: its gradient, its white
-   copy over a pale blue lead, its dot field and its 58px button, down to
-   having no eyebrow. The one thing not carried over is the alignment — that
-   page is left-ranged throughout and this one is centred, from the headline
-   down to the grid, so the band stays centred with it. */
-.iw-cta {
+   The branding page's closing band: its gradient, its static dot field and
+   its 58px button, centred with the rest of the page. */
+.pf-cta {
   position: relative; overflow: hidden;
   padding: clamp(72px, 8vw, 112px) 16px;
-  background: var(--cta-band);
-  color: #fff;
+  background: var(--pf-cta-band);
   text-align: center;
 }
-/* The dot field, laid down exactly as the reference lays it: white at .07, a
-   1px dot every 24px, even to every edge. It was a canvas that answered the
-   cursor, but the reaction was too faint on this ground to read as anything —
-   so it is static, and the canvas and the code behind it are gone. */
-.iw-cta::before {
+/* white at .07, a 1px dot every 24px */
+.pf-cta::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-.iw-cta .inner { position: relative; z-index: 2; }
-/* The heading opens the band now that the eyebrow is gone, so it carries no
-   top margin — as on the reference, which has no eyebrow either. */
-.iw-cta h2 { margin: 0; font-weight: 800; font-size: var(--step-2); line-height: 1.15; letter-spacing: -.5px; color: #fff; }
-.iw-cta p { margin: 16px auto 0; max-width: 720px; font-weight: 400; font-size: var(--step-1); line-height: 1.75; color: rgba(226,238,252,.82); }
-.iw-cta .cta-btn {
+.pf-cta__in { position: relative; z-index: 2; }
+.pf-cta__title { font-weight: 800; font-size: var(--pf-step-2); line-height: 1.15; letter-spacing: -.5px; color: var(--pf-white); }
+.pf-cta__lead { max-width: 720px; margin: 16px auto 0; font-size: var(--pf-step-1); line-height: 1.75; color: rgba(226,238,252,.82); }
+.pf-cta__btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 11px;
   height: 58px; padding: 0 36px; margin-top: 32px;
-  border: 1.5px solid var(--green); border-radius: var(--r);
-  background: var(--green); color: #fff;
+  border: 1.5px solid var(--pf-green); border-radius: var(--pf-r);
+  background: var(--pf-green);
   font-weight: 700; font-size: 17px; line-height: 1;
   box-shadow: 0 1px 2px rgba(20,40,80,.14);
+  transition: transform .25s var(--pf-ease), box-shadow .25s ease, filter .25s ease;
+}
+.pf-cta__btn,
+.pf-cta__btn:is(:hover, :focus) { color: var(--pf-white); }
+.pf-cta__btn:hover { filter: brightness(1.04); transform: translateY(-3px); box-shadow: 0 4px 12px rgba(20,40,80,.18); }
+.pf-cta__btn:active { transform: translateY(-1px); }
+.pf-cta__btn:focus-visible { outline: 2px solid var(--pf-white); outline-offset: 3px; }
+.pf-cta__btn svg { flex: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-cta__btn { transition: box-shadow .25s ease, filter .25s ease; }
+  .pf-cta__btn:hover, .pf-cta__btn:active { transform: none; }
 }
 
-/* ===== RESPONSIVE =====
-   The headings carry no breakpoints of their own any more: they are set in the
-   branding page's clamps, which scale on their own between the two ends. */
+/* ===== RESPONSIVE ===== */
 @media (max-width: 1100px) {
-  .iw-grid { grid-template-columns: repeat(2, minmax(0, 368px)); }
+  .pf-grid { grid-template-columns: repeat(2, minmax(0, 368px)); }
 }
 @media (max-width: 720px) {
-  .iw-grid { grid-template-columns: minmax(0, 368px); }
+  .pf-grid { grid-template-columns: minmax(0, 368px); }
 }
 @media (max-width: 700px) {
-  /* Four segments in one track: tighten them so the whole control still fits a
-     phone. "Social and Ads" is the one that decides it — the other three are
-     short. The marks go first, since each costs 24px of a width the labels
-     need more; the labels alone still name the categories. Below the narrowest
-     of these the track scrolls sideways on its own rather than breaking into
-     two rows, which the sliding fill could not follow. */
-  .iw-seg__icon { display: none; }
-  .iw-seg__btn { height: 40px; padding: 0 14px; font-size: 13.5px; }
+  /* four segments in one track: the marks go first, then the padding, so
+     the whole control fits a phone; below that the track scrolls */
+  .pf-seg__icon { display: none; }
+  .pf-seg__btn { height: 40px; padding: 0 14px; font-size: 13.5px; }
 }
 @media (max-width: 420px) {
-  .iw-seg { gap: 0; padding: 4px; }
-  .iw-seg__fill { top: 4px; bottom: 4px; }
-  .iw-seg__btn { height: 38px; padding: 0 10px; font-size: 12.5px; }
+  .pf-seg { gap: 0; padding: 4px; }
+  .pf-seg__fill { top: 4px; bottom: 4px; }
+  .pf-seg__btn { height: 38px; padding: 0 10px; font-size: 12.5px; }
 }
+
+/* ===== LARGE SCREENS =====
+   Above 2200px the page is zoomed up in steps, so it keeps its proportions on
+   QHD, 4K and 5K displays instead of floating small in the middle — the same
+   steps as the site's other landing pages. Scoped to pages that hold
+   #pf-main, so nothing else on the site is touched. */
+@media (min-width: 2200px) { html:has(#pf-main) { zoom: 1.25; } }
+@media (min-width: 2800px) { html:has(#pf-main) { zoom: 1.5; } }
+@media (min-width: 3400px) { html:has(#pf-main) { zoom: 1.85; } }
+@media (min-width: 4400px) { html:has(#pf-main) { zoom: 2.4; } }

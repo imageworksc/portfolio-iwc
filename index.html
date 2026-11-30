@@ -8,57 +8,58 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <!-- Versioned on purpose. Pages serves both this file and the stylesheet with
-       Cache-Control: max-age=600, and a browser can hold one while it refetches
-       the other. When markup and CSS change together — a renamed class, say —
-       ten minutes of that mismatch renders the page unstyled. Bump ?v= with any
-       change that markup and CSS have to make in step. -->
-  <link rel="stylesheet" href="css/styles.css?v=14">
+  <!-- Versioned: Pages serves the page and its files with max-age=600, and a
+       browser can hold one while it refetches the other. Bump ?v= whenever
+       markup and CSS change together. -->
+  <link rel="stylesheet" href="css/styles.css?v=15">
 </head>
 <body>
 
-  <!-- Structure, in order: the wash behind the top of the page, the hero, the
-       filter, the grid the filter fills, and the closing band. The filter and
-       the grid are empty here and built by js/app.js; everything else is
-       markup. No styling lives in this file — it is all in css/styles.css. -->
+  <!-- Staging stand-in for the Drupal field the page is pasted into. In
+       Drupal, paste only the main element (#pf-main) and the stylesheet and
+       script links: see README, Running inside Drupal. -->
+  <div class="field--name-field-html-code">
 
-  <!-- ===== PAGE WASH =====
-       The ground, taken from the branding page: three washes of brand colour,
-       each on its own heading and its own clock. It sits behind the whole top
-       of the page rather than inside the hero, so the colour carries on past
-       the fold into the work instead of stopping at an edge. -->
-  <div class="page-wash" aria-hidden="true">
-    <span class="page-wash__g"></span>
-    <span class="page-wash__b"></span>
-    <span class="page-wash__s"></span>
+    <main id="pf-main" class="pf-scope html-wrapper">
+
+      <!-- ===== WASH =====
+           Three washes of brand colour behind the top of the page. -->
+      <div class="pf-wash" aria-hidden="true">
+        <span class="pf-wash__g"></span>
+        <span class="pf-wash__b"></span>
+        <span class="pf-wash__s"></span>
+      </div>
+
+      <!-- ===== HERO ===== -->
+      <header class="pf-hero">
+        <div class="pf-hero__in">
+          <h1 class="pf-hero__title">Portfolio</h1>
+          <p class="pf-hero__lead">From bold brands to websites that move — pick a lane and see what happens when great design meets real results.</p>
+        </div>
+      </header>
+
+      <!-- ===== FILTER (segmented control, built by app.js) ===== -->
+      <div class="pf-filter">
+        <div class="pf-filter__row" id="pf-filter-row"></div>
+      </div>
+
+      <!-- ===== WORK GRID (rendered by app.js) ===== -->
+      <div id="pf-sections"></div>
+
+      <!-- ===== CTA ===== -->
+      <section class="pf-cta" aria-labelledby="pf-cta-title">
+        <div class="pf-cta__in">
+          <h2 class="pf-cta__title" id="pf-cta-title">Have a project in mind?</h2>
+          <p class="pf-cta__lead">Whether you need a brand or a website that moves, our senior team handles it start to finish — all under one roof.</p>
+          <a class="pf-cta__btn" href="https://www.imageworkscreative.com/start-a-project">Get started today<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+        </div>
+      </section>
+
+    </main>
+
   </div>
 
-  <!-- ===== HERO ===== -->
-  <section class="iw-hero">
-    <div class="inner iwh-in">
-      <h1>Portfolio</h1>
-      <p>From bold brands to websites that move — pick a lane and see what happens when great design meets real results.</p>
-    </div>
-  </section>
-
-  <!-- ===== FILTER (segmented control, built by app.js) ===== -->
-  <div class="iw-filter">
-    <div class="iw-filter-row" id="iw-filter-row"></div>
-  </div>
-
-  <!-- ===== WORK GRID (rendered by app.js) ===== -->
-  <main id="iw-sections"></main>
-
-  <!-- ===== CTA ===== -->
-  <section class="iw-cta" id="contact">
-    <div class="inner">
-      <h2>Have a project in mind?</h2>
-      <p>Whether you need a brand or a website that moves, our senior team handles it start to finish — all under one roof.</p>
-      <a href="#contact" class="iw-btn cta-btn">Get started today<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-    </div>
-  </section>
-
-  <script src="js/works.js?v=ddf50b2b"></script>
-  <script src="js/app.js?v=22"></script>
+  <script src="js/works.js?v=3055a2d1"></script>
+  <script src="js/app.js?v=23"></script>
 </body>
 </html>

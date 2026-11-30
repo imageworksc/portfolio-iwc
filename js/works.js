@@ -6,7 +6,7 @@ window.IWC_WORKS = [
     "subcategory": "homepage",
     "type": "Homepage",
     "client": "Crown Point Construction",
-    "url": "https://imageworksc.github.io/individual-portfolio/option-9.html",
+    "url": "https://imageworksc.github.io/individual-portfolio/crown-point.html",
     "thumb": "works/web/homepage/crown-point-construction/thumbnail/crown-point-construction-homepage-thumb.jpg?v=f7439544",
     "image": "works/web/homepage/crown-point-construction/thumbnail/crown-point-construction-homepage.jpg?v=bc9db1bc",
     "order": 1
