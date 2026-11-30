@@ -19,7 +19,7 @@ js/
 └── app.js          # the work data, the filter, and the progressive grid
 assets/
 ├── logo.svg, footer-logo.png, map.png   # unreferenced since the nav and footer came out
-└── works/          # img01–30 project imagery
+└── works/          # card images: a screenshot of each project, and the print pieces
 ```
 
 The one thing `app.js` sets on an element is a pair of custom properties holding
