@@ -4,7 +4,7 @@
 
    Read top to bottom; each part only needs the one above it:
 
-     DATA          the work, lane by lane, one page per project
+     DATA          the work, read from js/works.js (tools/build_works.py)
      CARD SETS     those turned into card objects, and mixed for "all"
      SVG           the two marks that go inside a card
      CATEGORIES    the four filters and their marks
@@ -29,62 +29,28 @@
   "use strict";
 
   /* ---------- data ---------- */
-  // The work: one page per project, served from the individual-portfolio
-  // repo. Title, line, the page, and its card image. Each list is in the
-  // order the pages' own "Next project" links walk them.
-  const PROJECT_PAGES = "https://imageworksc.github.io/individual-portfolio/";
-  // Each card is labelled by what the work is, then whose: "Homepage – Client".
-  const webProjects = [
-    ["Homepage – Crown Point Construction", "Homepage for a St. Petersburg general contractor.", "option-9.html", "assets/works/crown-point.jpg?v=4"],
-    ["Homepage – Atlantic Sun Control", "Homepage for a window film installer.", "atlantic-sun-control.html", "assets/works/atlantic-sun-control.jpg?v=4"],
-    ["Webpages – Silk Vision", "Ziplyft and entropion pages for an eye surgery center.", "silk-vision.html", "assets/works/silk-vision.jpg?v=4"],
-    ["Homepage – Casey Margenau", "Homepage for a luxury real estate agent.", "casey-margenau.html", "assets/works/casey-margenau.jpg?v=4"],
-    ["Homepage – Mason Dixon", "Homepage for an animal emergency hospital.", "mason-dixon.html", "assets/works/mason-dixon.jpg?v=4"],
-    ["Homepage – Highbrow Magazine", "Homepage for an arts and culture magazine.", "highbrow-magazine.html", "assets/works/highbrow-magazine.jpg?v=4"],
-    ["Homepage – Barr Group", "Homepage for an expert witness firm.", "barr-group.html", "assets/works/barr-group.jpg?v=4"],
-    ["Homepage – WSSA", "Homepage for the Wine & Spirits Shippers Association.", "wssa.html", "assets/works/wssa.jpg?v=4"],
-    ["Homepage – St. Michael’s", "Homepage for a back office services firm.", "st-michaels.html", "assets/works/st-michaels.jpg?v=4"]
-  ];
-  const brandProjects = [
-    ["Logo – Crown Point Construction", "Logo redesign for a St. Petersburg general contractor.", "crown-point-logo.html", "assets/works/crown-point-logo.jpg"],
-    ["Logo – Silk Vision", "Logo and palette for an eye surgery center.", "silk-vision-logo.html", "assets/works/silk-vision-logo.jpg"],
-    ["Logo – WSSA", "Logo and palette for the Wine & Spirits Shippers Association.", "wssa-logo.html", "assets/works/wssa-logo.jpg"],
-    ["Ads – Silk Vision", "Spanish-language social ad campaign, three layouts.", "silk-vision-ads.html", "assets/works/silk-vision-ads.jpg"],
-    ["Logo – Atlantic Sun Control", "Logo redesign for a window film installer, with its animation.", "asc-logo.html", "assets/works/asc-logo.jpg"],
-    ["Logo & badge – KMI", "Logo and certification badge for a knowledge management institute.", "kmi-logo.html", "assets/works/kmi-logo.jpg"],
-    ["Brochure – Boneal", "Make. Manage. Move.", "boneal-brochure.html", "assets/works/boneal-brochure.jpg"],
-    ["Brochure – BonEDGE", "Take command of your supply chain.", "bonedge-brochure.html", "assets/works/boneal-bonedge-brochure.jpg"],
-    ["Wall graphic – Boneal", "Office wall graphic: complex problems, integration, aerospace & defense.", "boneal-wall-graphic.html", "assets/works/boneal-wall-graphic.jpg"],
-    ["Business cards – GovDataHosting", "Business cards and service icons for a FedRAMP cloud host.", "govdatahosting-business-cards.html", "assets/works/govdatahosting-business-cards.webp"],
-    ["Brochure – Silk Vision", "LASIK tri-fold brochure for an eye surgery center.", "silk-vision-brochure.html", "assets/works/silk-vision-lasik-brochure.jpg"]
-  ];
-  const socialProjects = [
-    ["Social media – Ziplyft", "Instagram carousels and posts for Silk Vision's Ziplyft launch.", "ziplyft-social.html", "assets/works/ziplyft-social.jpg?v=2"]
-  ];
+  // The work comes from js/works.js, which tools/build_works.py writes from
+  // the works/ tree: one folder per project, under its category and
+  // subcategory, holding its project.json and its thumbnail/ folder.
+  const WORKS = window.IWC_WORKS || [];
 
   /* ---------- card sets ---------- */
-  function projectCard(p) {
-    return { title: p[0], desc: p[1], url: PROJECT_PAGES + p[2], image: p[3], play: false, cta: "View project" };
+  // Each card leads with what the work is; whose it is sits under it.
+  function card(w) {
+    return { title: w.type, sub: w.client, url: w.url, image: w.thumb, play: false, cta: "View project" };
   }
-  const webCardsAll = webProjects.map(projectCard);
-  const brandPageCards = brandProjects.map(projectCard);
-  const brandingCardsAll = brandPageCards;
-  const socialPageCards = socialProjects.map(projectCard);
-  // the Silk Vision ads are social ads too, so the Social and Ads tab shows
-  // the same card; "All work" lists it once, with the branding
-  // Social entries share one label, "Social media", whatever the piece; the
-  // Silk Vision ads show here under it as well as under branding as ads
-  const socialCardsAll = socialPageCards.concat(brandPageCards.filter(function (c) {
-    return c.url.indexOf("silk-vision-ads") > -1;
-  }).map(function (c) {
-    return Object.assign({}, c, { title: "Social media – Silk Vision" });
-  }));
+  function lane(category) {
+    return WORKS.filter(function (w) { return w.category === category; }).map(card);
+  }
+  const webCardsAll = lane("web");
+  const brandingCardsAll = lane("branding");
+  const socialCardsAll = lane("social");
 
   // "All work" mixes the lanes: a site, a piece of branding, a social piece,
   // and round again, until each list runs out.
   const allCards = [];
-  const sets = [webCardsAll, brandingCardsAll, socialPageCards];
-  const maxLen = Math.max(webCardsAll.length, brandingCardsAll.length, socialPageCards.length);
+  const sets = [webCardsAll, brandingCardsAll, socialCardsAll];
+  const maxLen = Math.max(webCardsAll.length, brandingCardsAll.length, socialCardsAll.length);
   for (let i = 0; i < maxLen; i++) {
     for (let k = 0; k < sets.length; k++) {
       if (sets[k][i]) allCards.push(sets[k][i]);
@@ -137,10 +103,11 @@
     return '' +
       '<div class="iw-card">' +
         '<div class="img">' +
-          '<img src="' + card.image + '" alt="' + (card.url ? esc(card.title) + ' homepage' : '') + '" loading="lazy">' + play +
+          '<img src="' + card.image + '" alt="' + esc(card.title + (card.sub ? " – " + card.sub : "")) + '" loading="lazy">' + play +
         '</div>' +
         '<div class="iw-panel">' +
           '<div class="iw-panel-title">' + esc(card.title) + '</div>' +
+          (card.sub ? '<div class="iw-panel-sub">' + esc(card.sub) + '</div>' : '') +
           '<a class="iw-panel-cta" href="' + esc(card.url || "#") + '">' + esc(card.cta || "View More") + ARROW + '</a>' +
         '</div>' +
       '</div>';

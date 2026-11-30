@@ -328,7 +328,7 @@ img { max-width: 100%; }
   transition: transform .25s cubic-bezier(.2,.8,.3,1), opacity .18s ease;
 }
 .iw-card:hover .iw-panel { transform: scale(1); opacity: 1; }
-.iw-panel-title, .iw-panel-cta { opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.3,1); }
+.iw-panel-title, .iw-panel-sub, .iw-panel-cta { opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.3,1); }
 /* An item head over its link, at the sizes the branding page sets for the
    same pair: 20px with -.3px of tracking, and 14px for the arrow link. */
 .iw-panel-title { font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.3px; color: #fff; }
@@ -337,6 +337,9 @@ img { max-width: 100%; }
    not on navy. The brand green is, at 5.2:1. */
 .iw-panel-cta:hover { color: var(--green); }
 .iw-card:hover .iw-panel-title { opacity: 1; transform: translateY(0); transition-delay: .06s; }
+/* whose work it is, under what it is */
+.iw-panel-sub { margin-top: 4px; font-weight: 500; font-size: 15px; line-height: 1.35; color: rgba(255,255,255,.78); }
+.iw-card:hover .iw-panel-sub { opacity: 1; transform: translateY(0); transition-delay: .08s; }
 .iw-card:hover .iw-panel-cta { opacity: 1; transform: translateY(0); transition-delay: .1s; }
 
 /* ===== PROGRESSIVE WORKS (bottom fade + reveal-on-scroll) ===== */
