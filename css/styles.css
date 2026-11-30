@@ -292,14 +292,17 @@ img { max-width: 100%; }
 }
 
 /* ===== CARD =====
-   Still: the image, and under it what the work is and whose, always in view.
-   The whole card is the link; nothing moves or changes under the pointer. */
+   The image, and under it what the work is and whose, always in view. The
+   whole card is the link; under the pointer the image only zooms in a
+   little, inside its frame — no panel, no colour change. */
 .iw-card { display: block; width: 100%; max-width: 368px; color: inherit; text-decoration: none; }
 .iw-card .img {
   position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--card-bg);
   box-shadow: inset 0 0 0 1px rgba(20,60,102,0.04), 0 4px 20px 0 rgba(9,40,80,0.04);
 }
-.iw-card .img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.iw-card .img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
+.iw-card:hover .img > img, .iw-card:focus-visible .img > img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .iw-card .img > img { transition: none; } .iw-card:hover .img > img, .iw-card:focus-visible .img > img { transform: none; } }
 .iw-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 8px; }
 
 .iw-play {

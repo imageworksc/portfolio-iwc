@@ -80,7 +80,7 @@ mismatch renders the page unstyled. Bump `?v=` with any change the two make in s
 - **Category filter** — a segmented control over `All work` / `Branding` / `Web` / `Social and Ads`, with a fill that slides to the chosen one.
 - **Mixed "All work" grid** — a site, a piece of branding, a social piece, and round again.
 - **Progressive grid** — nine cards on first paint, nine more each time the sentinel scrolls into view, each batch revealing on a stagger.
-- **Still cards** — the image, and under it what the work is and whose; the whole card is the link, and nothing animates on hover. Video work shows a play badge.
+- **Still cards** — the image, and under it what the work is and whose; the whole card is the link, and on hover the image only zooms in a little. Video work shows a play badge.
 - **Page wash** — three drifting washes of brand colour behind the top of the page, carried over from the branding page.
 - **Closing band** — the branding page's CTA: its gradient, its static dot field, its 58px button.
 - **Responsive** — 3 → 2 → 1 column grid; the filter tightens twice and scrolls sideways below that.
