@@ -176,7 +176,12 @@
     ["Crown Point logo", "Logo redesign for a St. Petersburg general contractor.", "crown-point-logo.html", "assets/works/crown-point-logo.jpg"],
     ["Silk Vision logo", "Logo and palette for an eye surgery center.", "silk-vision-logo.html", "assets/works/silk-vision-logo.jpg"],
     ["WSSA logo", "Logo and palette for the Wine & Spirits Shippers Association.", "wssa-logo.html", "assets/works/wssa-logo.jpg"],
-    ["Silk Vision ads", "Spanish-language social ad campaign, three layouts.", "silk-vision-ads.html", "assets/works/silk-vision-ads.jpg"]
+    ["Silk Vision ads", "Spanish-language social ad campaign, three layouts.", "silk-vision-ads.html", "assets/works/silk-vision-ads.jpg"],
+    ["Atlantic Sun Control logo", "Logo redesign for a window film installer, with its animation.", "asc-logo.html", "assets/works/asc-logo.jpg"],
+    ["KMI logo and badge", "Logo and certification badge for a knowledge management institute.", "kmi-logo.html", "assets/works/kmi-logo.jpg"]
+  ];
+  const socialProjects = [
+    ["Ziplyft social media", "Instagram carousels and posts for Silk Vision's Ziplyft launch.", "ziplyft-social.html", "assets/works/ziplyft-social.jpg"]
   ];
   const projects = [
     ["Crown Point Construction", "Homepage for a St. Petersburg general contractor.", "option-9.html", "assets/works/crown-point.jpg"],
@@ -208,6 +213,10 @@
   }
   const projectCards = projects.map(projectCard("Websites"));
   const brandProjectCards = brandProjects.map(projectCard("Branding"));
+  const socialProjectCards = socialProjects.map(projectCard("Social"));
+  // the Silk Vision ads are social ads too, so the Social and Ads tab shows
+  // the same card; "All work" lists it once
+  const silkAdsCard = brandProjectCards.filter(function (c) { return c.url.indexOf("silk-vision-ads") > -1; });
   const brandingCardsAll = buildCards(brandingData);
   const webCardsAll = buildCards(webData);
   const socialCardsAll = buildCards(socialData);
@@ -224,7 +233,7 @@
 
   // Interleave the three lists into one ungrouped grid, with the projects
   // ahead of it.
-  const allCards = projectCards.concat(brandProjectCards);
+  const allCards = projectCards.concat(brandProjectCards, socialProjectCards);
   const sets = [brandingCardsAll, webCardsAll, socialCardsAll];
   const maxLen = Math.max(brandingCardsAll.length, webCardsAll.length, socialCardsAll.length);
   for (let i = 0; i < maxLen; i++) {
@@ -235,6 +244,7 @@
   // and ahead of each set's own cards
   webCardsAll.unshift.apply(webCardsAll, projectCards);
   brandingCardsAll.unshift.apply(brandingCardsAll, brandProjectCards);
+  socialCardsAll.unshift.apply(socialCardsAll, socialProjectCards.concat(silkAdsCard));
 
   /* ---------- svg snippets ---------- */
   const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
