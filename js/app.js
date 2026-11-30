@@ -4,7 +4,7 @@
 
    Read top to bottom; each part only needs the one above it:
 
-     DATA          the work, lane by lane: the project pages and the print pieces
+     DATA          the work, lane by lane, one page per project
      CARD SETS     those turned into card objects, and mixed for "all"
      SVG           the two marks that go inside a card
      CATEGORIES    the four filters and their marks
@@ -33,47 +33,42 @@
   // repo. Title, line, the page, and its card image. Each list is in the
   // order the pages' own "Next project" links walk them.
   const PROJECT_PAGES = "https://imageworksc.github.io/individual-portfolio/";
+  // Each card is labelled by what the work is, then whose: "Homepage – Client".
   const webProjects = [
-    ["Crown Point Construction", "Homepage for a St. Petersburg general contractor.", "option-9.html", "assets/works/crown-point.jpg"],
-    ["Atlantic Sun Control", "Homepage for a window film installer.", "atlantic-sun-control.html", "assets/works/atlantic-sun-control.jpg"],
-    ["Silk Vision", "Ziplyft and entropion pages for an eye surgery center.", "silk-vision.html", "assets/works/silk-vision.jpg"],
-    ["Casey Margenau", "Homepage for a luxury real estate agent.", "casey-margenau.html", "assets/works/casey-margenau.jpg?v=2"],
-    ["Mason Dixon", "Homepage for an animal emergency hospital.", "mason-dixon.html", "assets/works/mason-dixon.jpg"],
-    ["Highbrow Magazine", "Homepage for an arts and culture magazine.", "highbrow-magazine.html", "assets/works/highbrow-magazine.jpg"],
-    ["Barr Group", "Homepage for an expert witness firm.", "barr-group.html", "assets/works/barr-group.jpg"],
-    ["WSSA", "Homepage for the Wine & Spirits Shippers Association.", "wssa.html", "assets/works/wssa.jpg"],
-    ["St. Michael’s", "Homepage for a back office services firm.", "st-michaels.html", "assets/works/st-michaels.jpg"]
+    ["Homepage – Crown Point Construction", "Homepage for a St. Petersburg general contractor.", "option-9.html", "assets/works/crown-point.jpg"],
+    ["Homepage – Atlantic Sun Control", "Homepage for a window film installer.", "atlantic-sun-control.html", "assets/works/atlantic-sun-control.jpg"],
+    ["Webpages – Silk Vision", "Ziplyft and entropion pages for an eye surgery center.", "silk-vision.html", "assets/works/silk-vision.jpg"],
+    ["Homepage – Casey Margenau", "Homepage for a luxury real estate agent.", "casey-margenau.html", "assets/works/casey-margenau.jpg?v=2"],
+    ["Homepage – Mason Dixon", "Homepage for an animal emergency hospital.", "mason-dixon.html", "assets/works/mason-dixon.jpg"],
+    ["Homepage – Highbrow Magazine", "Homepage for an arts and culture magazine.", "highbrow-magazine.html", "assets/works/highbrow-magazine.jpg"],
+    ["Homepage – Barr Group", "Homepage for an expert witness firm.", "barr-group.html", "assets/works/barr-group.jpg"],
+    ["Homepage – WSSA", "Homepage for the Wine & Spirits Shippers Association.", "wssa.html", "assets/works/wssa.jpg"],
+    ["Homepage – St. Michael’s", "Homepage for a back office services firm.", "st-michaels.html", "assets/works/st-michaels.jpg"]
   ];
   const brandProjects = [
-    ["Crown Point logo", "Logo redesign for a St. Petersburg general contractor.", "crown-point-logo.html", "assets/works/crown-point-logo.jpg"],
-    ["Silk Vision logo", "Logo and palette for an eye surgery center.", "silk-vision-logo.html", "assets/works/silk-vision-logo.jpg"],
-    ["WSSA logo", "Logo and palette for the Wine & Spirits Shippers Association.", "wssa-logo.html", "assets/works/wssa-logo.jpg"],
-    ["Silk Vision ads", "Spanish-language social ad campaign, three layouts.", "silk-vision-ads.html", "assets/works/silk-vision-ads.jpg"],
-    ["Atlantic Sun Control logo", "Logo redesign for a window film installer, with its animation.", "asc-logo.html", "assets/works/asc-logo.jpg"],
-    ["KMI logo and badge", "Logo and certification badge for a knowledge management institute.", "kmi-logo.html", "assets/works/kmi-logo.jpg"]
+    ["Logo – Crown Point Construction", "Logo redesign for a St. Petersburg general contractor.", "crown-point-logo.html", "assets/works/crown-point-logo.jpg"],
+    ["Logo – Silk Vision", "Logo and palette for an eye surgery center.", "silk-vision-logo.html", "assets/works/silk-vision-logo.jpg"],
+    ["Logo – WSSA", "Logo and palette for the Wine & Spirits Shippers Association.", "wssa-logo.html", "assets/works/wssa-logo.jpg"],
+    ["Ads – Silk Vision", "Spanish-language social ad campaign, three layouts.", "silk-vision-ads.html", "assets/works/silk-vision-ads.jpg"],
+    ["Logo – Atlantic Sun Control", "Logo redesign for a window film installer, with its animation.", "asc-logo.html", "assets/works/asc-logo.jpg"],
+    ["Logo & badge – KMI", "Logo and certification badge for a knowledge management institute.", "kmi-logo.html", "assets/works/kmi-logo.jpg"],
+    ["Brochure – Boneal", "Make. Manage. Move.", "boneal-brochure.html", "assets/works/boneal-brochure.jpg"],
+    ["Brochure – BonEDGE", "Take command of your supply chain.", "bonedge-brochure.html", "assets/works/boneal-bonedge-brochure.jpg"],
+    ["Wall graphic – Boneal", "Office wall graphic: complex problems, integration, aerospace & defense.", "boneal-wall-graphic.html", "assets/works/boneal-wall-graphic.jpg"],
+    ["Business cards – GovDataHosting", "Business cards and service icons for a FedRAMP cloud host.", "govdatahosting-business-cards.html", "assets/works/govdatahosting-business-cards.webp"],
+    ["Brochure – Silk Vision", "LASIK tri-fold brochure for an eye surgery center.", "silk-vision-brochure.html", "assets/works/silk-vision-lasik-brochure.jpg"]
   ];
   const socialProjects = [
-    ["Ziplyft social media", "Instagram carousels and posts for Silk Vision's Ziplyft launch.", "ziplyft-social.html", "assets/works/ziplyft-social.jpg?v=2"]
-  ];
-  // Print pieces with no page of their own yet: the card opens the image.
-  const printPieces = [
-    ["Boneal brochure", "Make. Manage. Move.", "assets/works/boneal-brochure.jpg"],
-    ["GovDataHosting business cards", "Business cards for a FedRAMP cloud host.", "assets/works/govdatahosting-business-cards.webp"],
-    ["BonEDGE brochure", "Take command of your supply chain.", "assets/works/boneal-bonedge-brochure.jpg"],
-    ["Silk Vision LASIK brochure", "Tri-fold brochure for an eye surgery center.", "assets/works/silk-vision-lasik-brochure.jpg"],
-    ["Boneal wall graphic", "Office wall graphic: complex problems, integration, aerospace & defense.", "assets/works/boneal-wall-graphic.jpg"]
+    ["Social media – Ziplyft", "Instagram carousels and posts for Silk Vision's Ziplyft launch.", "ziplyft-social.html", "assets/works/ziplyft-social.jpg?v=2"]
   ];
 
   /* ---------- card sets ---------- */
   function projectCard(p) {
     return { title: p[0], desc: p[1], url: PROJECT_PAGES + p[2], image: p[3], play: false, cta: "View project" };
   }
-  function printCard(p) {
-    return { title: p[0], desc: p[1], url: p[2], image: p[2], play: false, cta: "View full size" };
-  }
   const webCardsAll = webProjects.map(projectCard);
   const brandPageCards = brandProjects.map(projectCard);
-  const brandingCardsAll = brandPageCards.concat(printPieces.map(printCard));
+  const brandingCardsAll = brandPageCards;
   const socialPageCards = socialProjects.map(projectCard);
   // the Silk Vision ads are social ads too, so the Social and Ads tab shows
   // the same card; "All work" lists it once, with the branding
