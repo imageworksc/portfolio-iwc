@@ -58,7 +58,6 @@
   }
 
   /* ---------- svg snippets ---------- */
-  const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
   const PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#143C66"><path d="M7 4v16l13-8z"></path></svg>';
 
   /* ---------- categories ----------
@@ -100,17 +99,15 @@
     const play = card.play
       ? '<div class="iw-play">' + PLAY + '</div>'
       : "";
+    const label = card.title + (card.sub ? " – " + card.sub : "");
     return '' +
-      '<div class="iw-card">' +
+      '<a class="iw-card" href="' + esc(card.url || "#") + '">' +
         '<div class="img">' +
-          '<img src="' + card.image + '" alt="' + esc(card.title + (card.sub ? " – " + card.sub : "")) + '" loading="lazy">' + play +
+          '<img src="' + card.image + '" alt="' + esc(label) + '" loading="lazy">' + play +
         '</div>' +
-        '<div class="iw-panel">' +
-          '<div class="iw-panel-title">' + esc(card.title) + '</div>' +
-          (card.sub ? '<div class="iw-panel-sub">' + esc(card.sub) + '</div>' : '') +
-          '<a class="iw-panel-cta" href="' + esc(card.url || "#") + '">' + esc(card.cta || "View More") + ARROW + '</a>' +
-        '</div>' +
-      '</div>';
+        '<div class="iw-card-title">' + esc(card.title) + '</div>' +
+        (card.sub ? '<div class="iw-card-sub">' + esc(card.sub) + '</div>' : '') +
+      '</a>';
   }
 
   // Empty works shell: grid fills progressively, fade hints there's more below.

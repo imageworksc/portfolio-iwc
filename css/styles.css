@@ -11,7 +11,7 @@
      HERO            headline and description
      FILTER          the segmented control
      SECTIONS        the shell each tab renders into
-     CARD            a work, and the panel that covers it on hover
+     CARD            a work: its image, what it is and whose
      PROGRESSIVE     the bottom fade and the reveal as the grid fills
      ENTRANCE        what moves on load and on changing tab
      CTA             the closing band
@@ -291,56 +291,27 @@ img { max-width: 100%; }
   gap: 28px; justify-content: center; text-align: left;
 }
 
-/* ===== CARD ===== */
-.iw-card {
-  width: 100%; max-width: 368px; height: 274.5px; position: relative; border-radius: 8px;
-  background: var(--card-bg); overflow: hidden;
+/* ===== CARD =====
+   Still: the image, and under it what the work is and whose, always in view.
+   The whole card is the link; nothing moves or changes under the pointer. */
+.iw-card { display: block; width: 100%; max-width: 368px; color: inherit; text-decoration: none; }
+.iw-card .img {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--card-bg);
   box-shadow: inset 0 0 0 1px rgba(20,60,102,0.04), 0 4px 20px 0 rgba(9,40,80,0.04);
-  transition: transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease;
 }
-.iw-card:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(20,60,102,0.05), 0 10px 30px 0 rgba(9,40,80,0.07); }
-.iw-card .img { position: absolute; inset: 0; background: var(--card-bg); overflow: hidden; }
-.iw-card .img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .25s ease; }
-.iw-card:hover .img > img { filter: grayscale(1); }
+.iw-card .img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.iw-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 8px; }
 
 .iw-play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
   display: flex; align-items: center; justify-content: center; width: 58px; height: 58px;
   border-radius: 29px; background: rgba(255,255,255,0.95); box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-  transition: transform .3s ease;
 }
-.iw-card:hover .iw-play { transform: translate(-50%,-50%) scale(1.08); }
 
-/* The panel is the brand navy rather than white. On white the copy sat at the
-   mercy of whatever was underneath — a pale mockup left dark text on a nearly
-   white ground — and the shadows behind every letter were there to rescue it.
-   Navy at .82 fixes the ground instead: against the worst case, an all-white
-   image, it still resolves to about #436385, which carries white text at 6:1.
-   So the text is plain white and the shadows are gone.
-
-   The blur stays; the saturate(0.45) it used to carry does not, since the
-   image behind is already turned to greyscale on the same hover. */
-.iw-panel {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
-  text-align: left; padding: 26px; background: rgba(20,60,102,0.82);
-  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
-  transform: scale(0.86); opacity: 0;
-  transition: transform .25s cubic-bezier(.2,.8,.3,1), opacity .18s ease;
-}
-.iw-card:hover .iw-panel { transform: scale(1); opacity: 1; }
-.iw-panel-title, .iw-panel-sub, .iw-panel-cta { opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.3,1); }
-/* An item head over its link, at the sizes the branding page sets for the
-   same pair: 20px with -.3px of tracking, and 14px for the arrow link. */
-.iw-panel-title { font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.3px; color: #fff; }
-.iw-panel-cta { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; margin-top: 14px; font-weight: 700; font-size: var(--step-sm); letter-spacing: 0.2px; color: #fff; }
-/* The link's hover was the darker green, which was legible on white and is
-   not on navy. The brand green is, at 5.2:1. */
-.iw-panel-cta:hover { color: var(--green); }
-.iw-card:hover .iw-panel-title { opacity: 1; transform: translateY(0); transition-delay: .06s; }
-/* whose work it is, under what it is */
-.iw-panel-sub { margin-top: 4px; font-weight: 500; font-size: 15px; line-height: 1.35; color: rgba(255,255,255,.78); }
-.iw-card:hover .iw-panel-sub { opacity: 1; transform: translateY(0); transition-delay: .08s; }
-.iw-card:hover .iw-panel-cta { opacity: 1; transform: translateY(0); transition-delay: .1s; }
+/* What the work is, then whose: an item head and its line, at the branding
+   page's sizes for the same pair. */
+.iw-card-title { margin-top: 14px; font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: -0.2px; color: var(--navy); }
+.iw-card-sub { margin-top: 2px; font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--muted); }
 
 /* ===== PROGRESSIVE WORKS (bottom fade + reveal-on-scroll) ===== */
 .iw-works { position: relative; }
