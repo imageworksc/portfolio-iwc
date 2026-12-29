@@ -1427,7 +1427,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "AgustaWestland",
     "url": "https://imageworksc.github.io/individual-portfolio/agustawestland-logo.html",
-    "thumb": "works/branding/logos/agustawestland/thumbnail/agustawestland-logo-thumb.jpg?v=a33fef2f",
+    "thumb": "works/branding/logos/agustawestland/thumbnail/agustawestland-logo-thumb.jpg?v=01809279",
     "image": "works/branding/logos/agustawestland/thumbnail/agustawestland-logo.jpg?v=ff48a97f",
     "order": 101
   },
@@ -1457,7 +1457,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Bluespring",
     "url": "https://imageworksc.github.io/individual-portfolio/bluespring-logo.html",
-    "thumb": "works/branding/logos/bluespring/thumbnail/bluespring-logo-thumb.jpg?v=fb7bdf6b",
+    "thumb": "works/branding/logos/bluespring/thumbnail/bluespring-logo-thumb.jpg?v=b8434cc5",
     "image": "works/branding/logos/bluespring/thumbnail/bluespring-logo.jpg?v=1af0125f",
     "order": 104
   },
@@ -1467,7 +1467,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "BonEDGE",
     "url": "https://imageworksc.github.io/individual-portfolio/bonedge-logo.html",
-    "thumb": "works/branding/logos/bonedge/thumbnail/bonedge-logo-thumb.jpg?v=61eebab6",
+    "thumb": "works/branding/logos/bonedge/thumbnail/bonedge-logo-thumb.jpg?v=2c6a839f",
     "image": "works/branding/logos/bonedge/thumbnail/bonedge-logo.jpg?v=4e29b96e",
     "order": 105
   },
@@ -1487,7 +1487,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Compliance Strategies",
     "url": "https://imageworksc.github.io/individual-portfolio/compliance-strategies-logo.html",
-    "thumb": "works/branding/logos/compliance-strategies/thumbnail/compliance-strategies-logo-thumb.jpg?v=98537788",
+    "thumb": "works/branding/logos/compliance-strategies/thumbnail/compliance-strategies-logo-thumb.jpg?v=c1ef872e",
     "image": "works/branding/logos/compliance-strategies/thumbnail/compliance-strategies-logo.jpg?v=b02fb384",
     "order": 107
   },
@@ -1497,7 +1497,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Crest Cleaners",
     "url": "https://imageworksc.github.io/individual-portfolio/crest-cleaners-logo.html",
-    "thumb": "works/branding/logos/crest-cleaners/thumbnail/crest-cleaners-logo-thumb.jpg?v=c4b6c2ad",
+    "thumb": "works/branding/logos/crest-cleaners/thumbnail/crest-cleaners-logo-thumb.jpg?v=6c690e7c",
     "image": "works/branding/logos/crest-cleaners/thumbnail/crest-cleaners-logo.jpg?v=38b4a74e",
     "order": 108
   },
@@ -1537,7 +1537,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Drain Defender",
     "url": "https://imageworksc.github.io/individual-portfolio/drain-defender-logo.html",
-    "thumb": "works/branding/logos/drain-defender/thumbnail/drain-defender-logo-thumb.jpg?v=0d451d43",
+    "thumb": "works/branding/logos/drain-defender/thumbnail/drain-defender-logo-thumb.jpg?v=2d684823",
     "image": "works/branding/logos/drain-defender/thumbnail/drain-defender-logo.jpg?v=f2e4dbf1",
     "order": 112
   },
@@ -1557,7 +1557,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Fed Financial",
     "url": "https://imageworksc.github.io/individual-portfolio/fed-financial-logo.html",
-    "thumb": "works/branding/logos/fed-financial/thumbnail/fed-financial-logo-thumb.jpg?v=9f9f0f68",
+    "thumb": "works/branding/logos/fed-financial/thumbnail/fed-financial-logo-thumb.jpg?v=c6392838",
     "image": "works/branding/logos/fed-financial/thumbnail/fed-financial-logo.jpg?v=2bbedc70",
     "order": 114
   },
@@ -1587,7 +1587,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Gastroenterology Associates of Northern Virginia",
     "url": "https://imageworksc.github.io/individual-portfolio/gastroenterology-associates-of-northern-virginia-logo.html",
-    "thumb": "works/branding/logos/gastroenterology-associates-of-northern-virginia/thumbnail/gastroenterology-associates-of-northern-virginia-logo-thumb.jpg?v=117bf816",
+    "thumb": "works/branding/logos/gastroenterology-associates-of-northern-virginia/thumbnail/gastroenterology-associates-of-northern-virginia-logo-thumb.jpg?v=97d3cc6c",
     "image": "works/branding/logos/gastroenterology-associates-of-northern-virginia/thumbnail/gastroenterology-associates-of-northern-virginia-logo.jpg?v=6d11989c",
     "order": 117
   },
@@ -1597,7 +1597,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Integrity M",
     "url": "https://imageworksc.github.io/individual-portfolio/integrity-m-logo.html",
-    "thumb": "works/branding/logos/integrity-m/thumbnail/integrity-m-logo-thumb.jpg?v=f3dcd836",
+    "thumb": "works/branding/logos/integrity-m/thumbnail/integrity-m-logo-thumb.jpg?v=7700c5af",
     "image": "works/branding/logos/integrity-m/thumbnail/integrity-m-logo.jpg?v=86b21415",
     "order": 118
   },
@@ -1607,7 +1607,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Jackwax",
     "url": "https://imageworksc.github.io/individual-portfolio/jackwax-logo.html",
-    "thumb": "works/branding/logos/jackwax/thumbnail/jackwax-logo-thumb.jpg?v=8144c0d2",
+    "thumb": "works/branding/logos/jackwax/thumbnail/jackwax-logo-thumb.jpg?v=23b543b3",
     "image": "works/branding/logos/jackwax/thumbnail/jackwax-logo.jpg?v=f23b537a",
     "order": 119
   },
@@ -1627,7 +1627,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Knowesis",
     "url": "https://imageworksc.github.io/individual-portfolio/knowesis-logo.html",
-    "thumb": "works/branding/logos/knowesis/thumbnail/knowesis-logo-thumb.jpg?v=eb92b4b8",
+    "thumb": "works/branding/logos/knowesis/thumbnail/knowesis-logo-thumb.jpg?v=ecf3fdbd",
     "image": "works/branding/logos/knowesis/thumbnail/knowesis-logo.jpg?v=7a181e4d",
     "order": 121
   },
@@ -1637,7 +1637,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "La Pupusa Loca",
     "url": "https://imageworksc.github.io/individual-portfolio/la-pupusa-loca-logo.html",
-    "thumb": "works/branding/logos/la-pupusa-loca/thumbnail/la-pupusa-loca-logo-thumb.jpg?v=d43fc2b7",
+    "thumb": "works/branding/logos/la-pupusa-loca/thumbnail/la-pupusa-loca-logo-thumb.jpg?v=2fa9c9da",
     "image": "works/branding/logos/la-pupusa-loca/thumbnail/la-pupusa-loca-logo.jpg?v=efce039b",
     "order": 122
   },
@@ -1657,7 +1657,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Lowes Island Dentistry",
     "url": "https://imageworksc.github.io/individual-portfolio/lowes-island-dentistry-logo.html",
-    "thumb": "works/branding/logos/lowes-island-dentistry/thumbnail/lowes-island-dentistry-logo-thumb.jpg?v=1662196a",
+    "thumb": "works/branding/logos/lowes-island-dentistry/thumbnail/lowes-island-dentistry-logo-thumb.jpg?v=c6a3eff6",
     "image": "works/branding/logos/lowes-island-dentistry/thumbnail/lowes-island-dentistry-logo.jpg?v=950e1878",
     "order": 124
   },
@@ -1667,7 +1667,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Mediavolution",
     "url": "https://imageworksc.github.io/individual-portfolio/mediavolution-logo.html",
-    "thumb": "works/branding/logos/mediavolution/thumbnail/mediavolution-logo-thumb.jpg?v=07e04e4a",
+    "thumb": "works/branding/logos/mediavolution/thumbnail/mediavolution-logo-thumb.jpg?v=d20411b1",
     "image": "works/branding/logos/mediavolution/thumbnail/mediavolution-logo.jpg?v=2c6db912",
     "order": 125
   },
@@ -1677,7 +1677,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "National Association for Medical Direction of Respiratory Care",
     "url": "https://imageworksc.github.io/individual-portfolio/national-association-for-medical-direction-of-respiratory-care-logo.html",
-    "thumb": "works/branding/logos/national-association-for-medical-direction-of-respiratory-care/thumbnail/national-association-for-medical-direction-of-respiratory-care-logo-thumb.jpg?v=de1019b4",
+    "thumb": "works/branding/logos/national-association-for-medical-direction-of-respiratory-care/thumbnail/national-association-for-medical-direction-of-respiratory-care-logo-thumb.jpg?v=a37aca03",
     "image": "works/branding/logos/national-association-for-medical-direction-of-respiratory-care/thumbnail/national-association-for-medical-direction-of-respiratory-care-logo.jpg?v=d931b1ff",
     "order": 126
   },
@@ -1687,7 +1687,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "National Student Clearinghouse",
     "url": "https://imageworksc.github.io/individual-portfolio/national-student-clearinghouse-logo.html",
-    "thumb": "works/branding/logos/national-student-clearinghouse/thumbnail/national-student-clearinghouse-logo-thumb.jpg?v=ebe572a2",
+    "thumb": "works/branding/logos/national-student-clearinghouse/thumbnail/national-student-clearinghouse-logo-thumb.jpg?v=77b19877",
     "image": "works/branding/logos/national-student-clearinghouse/thumbnail/national-student-clearinghouse-logo.jpg?v=8be05fbf",
     "order": 127
   },
@@ -1737,7 +1737,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Prosphere",
     "url": "https://imageworksc.github.io/individual-portfolio/prosphere-logo.html",
-    "thumb": "works/branding/logos/prosphere/thumbnail/prosphere-logo-thumb.jpg?v=a2c246a3",
+    "thumb": "works/branding/logos/prosphere/thumbnail/prosphere-logo-thumb.jpg?v=d4d6018f",
     "image": "works/branding/logos/prosphere/thumbnail/prosphere-logo.jpg?v=272d5a62",
     "order": 132
   },
@@ -1747,7 +1747,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Respiratory Compromise Institute",
     "url": "https://imageworksc.github.io/individual-portfolio/respiratory-compromise-institute-logo.html",
-    "thumb": "works/branding/logos/respiratory-compromise-institute/thumbnail/respiratory-compromise-institute-logo-thumb.jpg?v=6c64da40",
+    "thumb": "works/branding/logos/respiratory-compromise-institute/thumbnail/respiratory-compromise-institute-logo-thumb.jpg?v=cf053e0e",
     "image": "works/branding/logos/respiratory-compromise-institute/thumbnail/respiratory-compromise-institute-logo.jpg?v=bdf9745d",
     "order": 133
   },
@@ -1757,7 +1757,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "RightAway Storage",
     "url": "https://imageworksc.github.io/individual-portfolio/rightaway-storage-logo.html",
-    "thumb": "works/branding/logos/rightaway-storage/thumbnail/rightaway-storage-logo-thumb.jpg?v=597625dd",
+    "thumb": "works/branding/logos/rightaway-storage/thumbnail/rightaway-storage-logo-thumb.jpg?v=2b2333fc",
     "image": "works/branding/logos/rightaway-storage/thumbnail/rightaway-storage-logo.jpg?v=b0a9eaab",
     "order": 134
   },
@@ -1777,7 +1777,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Scott Long Construction",
     "url": "https://imageworksc.github.io/individual-portfolio/scott-long-construction-logo.html",
-    "thumb": "works/branding/logos/scott-long-construction/thumbnail/scott-long-construction-logo-thumb.jpg?v=8b198021",
+    "thumb": "works/branding/logos/scott-long-construction/thumbnail/scott-long-construction-logo-thumb.jpg?v=653d1ced",
     "image": "works/branding/logos/scott-long-construction/thumbnail/scott-long-construction-logo.jpg?v=ff216ad4",
     "order": 136
   },
@@ -1787,7 +1787,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Spring Cove",
     "url": "https://imageworksc.github.io/individual-portfolio/spring-cove-logo.html",
-    "thumb": "works/branding/logos/spring-cove/thumbnail/spring-cove-logo-thumb.jpg?v=53fff77a",
+    "thumb": "works/branding/logos/spring-cove/thumbnail/spring-cove-logo-thumb.jpg?v=ff499507",
     "image": "works/branding/logos/spring-cove/thumbnail/spring-cove-logo.jpg?v=e6b1bd9d",
     "order": 137
   },
@@ -1797,7 +1797,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Suitebriar",
     "url": "https://imageworksc.github.io/individual-portfolio/suitebriar-logo.html",
-    "thumb": "works/branding/logos/suitebriar/thumbnail/suitebriar-logo-thumb.jpg?v=1e14140a",
+    "thumb": "works/branding/logos/suitebriar/thumbnail/suitebriar-logo-thumb.jpg?v=2fdea3e2",
     "image": "works/branding/logos/suitebriar/thumbnail/suitebriar-logo.jpg?v=a86d7030",
     "order": 138
   },
@@ -1807,7 +1807,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "Talknats.com",
     "url": "https://imageworksc.github.io/individual-portfolio/talknats-com-logo.html",
-    "thumb": "works/branding/logos/talknats-com/thumbnail/talknats-com-logo-thumb.jpg?v=eb08404c",
+    "thumb": "works/branding/logos/talknats-com/thumbnail/talknats-com-logo-thumb.jpg?v=d28fe232",
     "image": "works/branding/logos/talknats-com/thumbnail/talknats-com-logo.jpg?v=8242bfc1",
     "order": 139
   },
@@ -1817,7 +1817,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "View Apartments",
     "url": "https://imageworksc.github.io/individual-portfolio/view-apartments-logo.html",
-    "thumb": "works/branding/logos/view-apartments/thumbnail/view-apartments-logo-thumb.jpg?v=70c29b14",
+    "thumb": "works/branding/logos/view-apartments/thumbnail/view-apartments-logo-thumb.jpg?v=579765f3",
     "image": "works/branding/logos/view-apartments/thumbnail/view-apartments-logo.jpg?v=d389b374",
     "order": 140
   },
@@ -1827,7 +1827,7 @@ window.IWC_WORKS = [
     "type": "Logo",
     "client": "WasteStrategies",
     "url": "https://imageworksc.github.io/individual-portfolio/wastestrategies-logo.html",
-    "thumb": "works/branding/logos/wastestrategies/thumbnail/wastestrategies-logo-thumb.jpg?v=8806bbad",
+    "thumb": "works/branding/logos/wastestrategies/thumbnail/wastestrategies-logo-thumb.jpg?v=85e0352a",
     "image": "works/branding/logos/wastestrategies/thumbnail/wastestrategies-logo.jpg?v=26a6a456",
     "order": 141
   },
@@ -1857,7 +1857,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Audit Pro",
     "url": "https://imageworksc.github.io/individual-portfolio/audit-pro-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/audit-pro/thumbnail/audit-pro-brochures-and-print-thumb.jpg?v=c7b4eee9",
+    "thumb": "works/branding/brochures-and-print/audit-pro/thumbnail/audit-pro-brochures-and-print-thumb.jpg?v=b79c166a",
     "image": "works/branding/brochures-and-print/audit-pro/thumbnail/audit-pro-brochures-and-print.jpg?v=48cc9001",
     "order": 144
   },
@@ -1887,7 +1887,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Bluespring",
     "url": "https://imageworksc.github.io/individual-portfolio/bluespring-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/bluespring/thumbnail/bluespring-brochures-and-print-thumb.jpg?v=f97bb00f",
+    "thumb": "works/branding/brochures-and-print/bluespring/thumbnail/bluespring-brochures-and-print-thumb.jpg?v=2cb718ce",
     "image": "works/branding/brochures-and-print/bluespring/thumbnail/bluespring-brochures-and-print.jpg?v=70e5cfc6",
     "order": 147
   },
@@ -1927,7 +1927,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Codan",
     "url": "https://imageworksc.github.io/individual-portfolio/codan-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/codan/thumbnail/codan-brochures-and-print-thumb.jpg?v=f392ec5f",
+    "thumb": "works/branding/brochures-and-print/codan/thumbnail/codan-brochures-and-print-thumb.jpg?v=8e7cfecc",
     "image": "works/branding/brochures-and-print/codan/thumbnail/codan-brochures-and-print.jpg?v=be3a150a",
     "order": 151
   },
@@ -1967,7 +1967,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Dodge Chrome",
     "url": "https://imageworksc.github.io/individual-portfolio/dodge-chrome-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/dodge-chrome/thumbnail/dodge-chrome-brochures-and-print-thumb.jpg?v=b4913814",
+    "thumb": "works/branding/brochures-and-print/dodge-chrome/thumbnail/dodge-chrome-brochures-and-print-thumb.jpg?v=57fc301c",
     "image": "works/branding/brochures-and-print/dodge-chrome/thumbnail/dodge-chrome-brochures-and-print.jpg?v=07680dd1",
     "order": 155
   },
@@ -1977,7 +1977,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Don’s Pizza",
     "url": "https://imageworksc.github.io/individual-portfolio/dons-pizza-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/dons-pizza/thumbnail/dons-pizza-brochures-and-print-thumb.jpg?v=af04baca",
+    "thumb": "works/branding/brochures-and-print/dons-pizza/thumbnail/dons-pizza-brochures-and-print-thumb.jpg?v=681af179",
     "image": "works/branding/brochures-and-print/dons-pizza/thumbnail/dons-pizza-brochures-and-print.jpg?v=74ae2b66",
     "order": 156
   },
@@ -1987,7 +1987,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Drain Defender",
     "url": "https://imageworksc.github.io/individual-portfolio/drain-defender-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/drain-defender/thumbnail/drain-defender-brochures-and-print-thumb.jpg?v=56036d31",
+    "thumb": "works/branding/brochures-and-print/drain-defender/thumbnail/drain-defender-brochures-and-print-thumb.jpg?v=33418757",
     "image": "works/branding/brochures-and-print/drain-defender/thumbnail/drain-defender-brochures-and-print.jpg?v=b4d255d3",
     "order": 157
   },
@@ -1997,7 +1997,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Evolutionary Tree",
     "url": "https://imageworksc.github.io/individual-portfolio/evolutionary-tree-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/evolutionary-tree/thumbnail/evolutionary-tree-brochures-and-print-thumb.jpg?v=7e10ecc0",
+    "thumb": "works/branding/brochures-and-print/evolutionary-tree/thumbnail/evolutionary-tree-brochures-and-print-thumb.jpg?v=43061497",
     "image": "works/branding/brochures-and-print/evolutionary-tree/thumbnail/evolutionary-tree-brochures-and-print.jpg?v=0522e9f8",
     "order": 158
   },
@@ -2007,7 +2007,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Fed Financial",
     "url": "https://imageworksc.github.io/individual-portfolio/fed-financial-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/fed-financial/thumbnail/fed-financial-brochures-and-print-thumb.jpg?v=8c544a00",
+    "thumb": "works/branding/brochures-and-print/fed-financial/thumbnail/fed-financial-brochures-and-print-thumb.jpg?v=87aaaced",
     "image": "works/branding/brochures-and-print/fed-financial/thumbnail/fed-financial-brochures-and-print.jpg?v=fb60ad80",
     "order": 159
   },
@@ -2027,7 +2027,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Galilee",
     "url": "https://imageworksc.github.io/individual-portfolio/galilee-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/galilee/thumbnail/galilee-brochures-and-print-thumb.jpg?v=1d609040",
+    "thumb": "works/branding/brochures-and-print/galilee/thumbnail/galilee-brochures-and-print-thumb.jpg?v=b6216971",
     "image": "works/branding/brochures-and-print/galilee/thumbnail/galilee-brochures-and-print.jpg?v=7729e914",
     "order": 161
   },
@@ -2037,7 +2037,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Gastroenterology Associates of Northern Virginia",
     "url": "https://imageworksc.github.io/individual-portfolio/gastroenterology-associates-of-northern-virginia-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/gastroenterology-associates-of-northern-virginia/thumbnail/gastroenterology-associates-of-northern-virginia-brochures-and-print-thumb.jpg?v=3a685ce2",
+    "thumb": "works/branding/brochures-and-print/gastroenterology-associates-of-northern-virginia/thumbnail/gastroenterology-associates-of-northern-virginia-brochures-and-print-thumb.jpg?v=23eb18b3",
     "image": "works/branding/brochures-and-print/gastroenterology-associates-of-northern-virginia/thumbnail/gastroenterology-associates-of-northern-virginia-brochures-and-print.jpg?v=f95b2cec",
     "order": 162
   },
@@ -2047,7 +2047,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Higher Admission",
     "url": "https://imageworksc.github.io/individual-portfolio/higher-admission-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/higher-admission/thumbnail/higher-admission-brochures-and-print-thumb.jpg?v=656912cc",
+    "thumb": "works/branding/brochures-and-print/higher-admission/thumbnail/higher-admission-brochures-and-print-thumb.jpg?v=c9aa9339",
     "image": "works/branding/brochures-and-print/higher-admission/thumbnail/higher-admission-brochures-and-print.jpg?v=d6982e4e",
     "order": 163
   },
@@ -2057,7 +2057,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Integrity M",
     "url": "https://imageworksc.github.io/individual-portfolio/integrity-m-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/integrity-m/thumbnail/integrity-m-brochures-and-print-thumb.jpg?v=6bf5ad22",
+    "thumb": "works/branding/brochures-and-print/integrity-m/thumbnail/integrity-m-brochures-and-print-thumb.jpg?v=8b5f1a92",
     "image": "works/branding/brochures-and-print/integrity-m/thumbnail/integrity-m-brochures-and-print.jpg?v=716ca18c",
     "order": 164
   },
@@ -2077,7 +2077,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Jackwax",
     "url": "https://imageworksc.github.io/individual-portfolio/jackwax-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/jackwax/thumbnail/jackwax-brochures-and-print-thumb.jpg?v=41345c83",
+    "thumb": "works/branding/brochures-and-print/jackwax/thumbnail/jackwax-brochures-and-print-thumb.jpg?v=9d40bea0",
     "image": "works/branding/brochures-and-print/jackwax/thumbnail/jackwax-brochures-and-print.jpg?v=5c81e40e",
     "order": 166
   },
@@ -2087,7 +2087,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "JRC Integrated Systems",
     "url": "https://imageworksc.github.io/individual-portfolio/jrc-integrated-systems-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/jrc-integrated-systems/thumbnail/jrc-integrated-systems-brochures-and-print-thumb.jpg?v=b6b98345",
+    "thumb": "works/branding/brochures-and-print/jrc-integrated-systems/thumbnail/jrc-integrated-systems-brochures-and-print-thumb.jpg?v=13c0ae37",
     "image": "works/branding/brochures-and-print/jrc-integrated-systems/thumbnail/jrc-integrated-systems-brochures-and-print.jpg?v=73038926",
     "order": 167
   },
@@ -2107,7 +2107,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Metro Motor",
     "url": "https://imageworksc.github.io/individual-portfolio/metro-motor-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/metro-motor/thumbnail/metro-motor-brochures-and-print-thumb.jpg?v=9a5ad00a",
+    "thumb": "works/branding/brochures-and-print/metro-motor/thumbnail/metro-motor-brochures-and-print-thumb.jpg?v=c6a06436",
     "image": "works/branding/brochures-and-print/metro-motor/thumbnail/metro-motor-brochures-and-print.jpg?v=8dee64ec",
     "order": 169
   },
@@ -2117,7 +2117,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Metrotalk",
     "url": "https://imageworksc.github.io/individual-portfolio/metrotalk-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/metrotalk/thumbnail/metrotalk-brochures-and-print-thumb.jpg?v=e4c58bd2",
+    "thumb": "works/branding/brochures-and-print/metrotalk/thumbnail/metrotalk-brochures-and-print-thumb.jpg?v=e1e4d0bd",
     "image": "works/branding/brochures-and-print/metrotalk/thumbnail/metrotalk-brochures-and-print.jpg?v=defeca04",
     "order": 170
   },
@@ -2157,7 +2157,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Old Bust Head",
     "url": "https://imageworksc.github.io/individual-portfolio/old-bust-head-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/old-bust-head/thumbnail/old-bust-head-brochures-and-print-thumb.jpg?v=ecc512d1",
+    "thumb": "works/branding/brochures-and-print/old-bust-head/thumbnail/old-bust-head-brochures-and-print-thumb.jpg?v=50ff4485",
     "image": "works/branding/brochures-and-print/old-bust-head/thumbnail/old-bust-head-brochures-and-print.jpg?v=fea0cf4d",
     "order": 174
   },
@@ -2177,7 +2177,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Rosoka",
     "url": "https://imageworksc.github.io/individual-portfolio/rosoka-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/rosoka/thumbnail/rosoka-brochures-and-print-thumb.jpg?v=9395d963",
+    "thumb": "works/branding/brochures-and-print/rosoka/thumbnail/rosoka-brochures-and-print-thumb.jpg?v=f3d03220",
     "image": "works/branding/brochures-and-print/rosoka/thumbnail/rosoka-brochures-and-print.jpg?v=cadf8ed4",
     "order": 176
   },
@@ -2207,7 +2207,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "Spring Cove",
     "url": "https://imageworksc.github.io/individual-portfolio/spring-cove-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/spring-cove/thumbnail/spring-cove-brochures-and-print-thumb.jpg?v=dbbc291d",
+    "thumb": "works/branding/brochures-and-print/spring-cove/thumbnail/spring-cove-brochures-and-print-thumb.jpg?v=e0c240e2",
     "image": "works/branding/brochures-and-print/spring-cove/thumbnail/spring-cove-brochures-and-print.jpg?v=596f0c04",
     "order": 179
   },
@@ -2217,7 +2217,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "St. Michael’s",
     "url": "https://imageworksc.github.io/individual-portfolio/st-michaels-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/st-michaels/thumbnail/st-michaels-brochures-and-print-thumb.jpg?v=4f9ed8f0",
+    "thumb": "works/branding/brochures-and-print/st-michaels/thumbnail/st-michaels-brochures-and-print-thumb.jpg?v=8490d731",
     "image": "works/branding/brochures-and-print/st-michaels/thumbnail/st-michaels-brochures-and-print.jpg?v=ae278c16",
     "order": 180
   },
@@ -2237,7 +2237,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "USA Nuclear",
     "url": "https://imageworksc.github.io/individual-portfolio/usa-nuclear-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/usa-nuclear/thumbnail/usa-nuclear-brochures-and-print-thumb.jpg?v=f7c51b8c",
+    "thumb": "works/branding/brochures-and-print/usa-nuclear/thumbnail/usa-nuclear-brochures-and-print-thumb.jpg?v=32adf974",
     "image": "works/branding/brochures-and-print/usa-nuclear/thumbnail/usa-nuclear-brochures-and-print.jpg?v=e9270400",
     "order": 182
   },
@@ -2257,7 +2257,7 @@ window.IWC_WORKS = [
     "type": "Brochures & print",
     "client": "VT Systems",
     "url": "https://imageworksc.github.io/individual-portfolio/vt-systems-brochures-and-print.html",
-    "thumb": "works/branding/brochures-and-print/vt-systems/thumbnail/vt-systems-brochures-and-print-thumb.jpg?v=a62b709b",
+    "thumb": "works/branding/brochures-and-print/vt-systems/thumbnail/vt-systems-brochures-and-print-thumb.jpg?v=9ff773f4",
     "image": "works/branding/brochures-and-print/vt-systems/thumbnail/vt-systems-brochures-and-print.jpg?v=c798a7f5",
     "order": 184
   },
@@ -2277,7 +2277,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "Argias",
     "url": "https://imageworksc.github.io/individual-portfolio/argias-ad-design.html",
-    "thumb": "works/branding/ad-design/argias/thumbnail/argias-ad-design-thumb.jpg?v=53fecac1",
+    "thumb": "works/branding/ad-design/argias/thumbnail/argias-ad-design-thumb.jpg?v=9b23ad8e",
     "image": "works/branding/ad-design/argias/thumbnail/argias-ad-design.jpg?v=c0855f6c",
     "order": 186
   },
@@ -2297,7 +2297,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "Atlantic Sun Control",
     "url": "https://imageworksc.github.io/individual-portfolio/atlantic-sun-control-ad-design.html",
-    "thumb": "works/branding/ad-design/atlantic-sun-control/thumbnail/atlantic-sun-control-ad-design-thumb.jpg?v=2deafe74",
+    "thumb": "works/branding/ad-design/atlantic-sun-control/thumbnail/atlantic-sun-control-ad-design-thumb.jpg?v=099cbf06",
     "image": "works/branding/ad-design/atlantic-sun-control/thumbnail/atlantic-sun-control-ad-design.jpg?v=0341204e",
     "order": 188
   },
@@ -2317,7 +2317,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "Bluespring",
     "url": "https://imageworksc.github.io/individual-portfolio/bluespring-ad-design.html",
-    "thumb": "works/branding/ad-design/bluespring/thumbnail/bluespring-ad-design-thumb.jpg?v=feb9d6d0",
+    "thumb": "works/branding/ad-design/bluespring/thumbnail/bluespring-ad-design-thumb.jpg?v=319259fb",
     "image": "works/branding/ad-design/bluespring/thumbnail/bluespring-ad-design.jpg?v=4a1c1cbc",
     "order": 190
   },
@@ -2327,7 +2327,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "Crest Cleaners",
     "url": "https://imageworksc.github.io/individual-portfolio/crest-cleaners-ad-design.html",
-    "thumb": "works/branding/ad-design/crest-cleaners/thumbnail/crest-cleaners-ad-design-thumb.jpg?v=68958716",
+    "thumb": "works/branding/ad-design/crest-cleaners/thumbnail/crest-cleaners-ad-design-thumb.jpg?v=1fad165a",
     "image": "works/branding/ad-design/crest-cleaners/thumbnail/crest-cleaners-ad-design.jpg?v=120013e5",
     "order": 191
   },
@@ -2357,7 +2357,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "Iridium Communications",
     "url": "https://imageworksc.github.io/individual-portfolio/iridium-communications-ad-design.html",
-    "thumb": "works/branding/ad-design/iridium-communications/thumbnail/iridium-communications-ad-design-thumb.jpg?v=812a31df",
+    "thumb": "works/branding/ad-design/iridium-communications/thumbnail/iridium-communications-ad-design-thumb.jpg?v=bcdb3614",
     "image": "works/branding/ad-design/iridium-communications/thumbnail/iridium-communications-ad-design.jpg?v=15ed5781",
     "order": 194
   },
@@ -2377,7 +2377,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "MAG America",
     "url": "https://imageworksc.github.io/individual-portfolio/mag-america-ad-design.html",
-    "thumb": "works/branding/ad-design/mag-america/thumbnail/mag-america-ad-design-thumb.jpg?v=792af434",
+    "thumb": "works/branding/ad-design/mag-america/thumbnail/mag-america-ad-design-thumb.jpg?v=a1a80a06",
     "image": "works/branding/ad-design/mag-america/thumbnail/mag-america-ad-design.jpg?v=a3200d08",
     "order": 196
   },
@@ -2387,7 +2387,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "Morgan Stanley",
     "url": "https://imageworksc.github.io/individual-portfolio/morgan-stanley-ad-design.html",
-    "thumb": "works/branding/ad-design/morgan-stanley/thumbnail/morgan-stanley-ad-design-thumb.jpg?v=9d8b2124",
+    "thumb": "works/branding/ad-design/morgan-stanley/thumbnail/morgan-stanley-ad-design-thumb.jpg?v=6d259b40",
     "image": "works/branding/ad-design/morgan-stanley/thumbnail/morgan-stanley-ad-design.jpg?v=7e99b1a3",
     "order": 197
   },
@@ -2397,7 +2397,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "National Student Clearinghouse",
     "url": "https://imageworksc.github.io/individual-portfolio/national-student-clearinghouse-ad-design.html",
-    "thumb": "works/branding/ad-design/national-student-clearinghouse/thumbnail/national-student-clearinghouse-ad-design-thumb.jpg?v=14bf4b21",
+    "thumb": "works/branding/ad-design/national-student-clearinghouse/thumbnail/national-student-clearinghouse-ad-design-thumb.jpg?v=a8d6a414",
     "image": "works/branding/ad-design/national-student-clearinghouse/thumbnail/national-student-clearinghouse-ad-design.jpg?v=c3459b6e",
     "order": 198
   },
@@ -2407,7 +2407,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "Services Specialties Inc.",
     "url": "https://imageworksc.github.io/individual-portfolio/services-specialties-inc-ad-design.html",
-    "thumb": "works/branding/ad-design/services-specialties-inc/thumbnail/services-specialties-inc-ad-design-thumb.jpg?v=eb3d9e37",
+    "thumb": "works/branding/ad-design/services-specialties-inc/thumbnail/services-specialties-inc-ad-design-thumb.jpg?v=d10702b6",
     "image": "works/branding/ad-design/services-specialties-inc/thumbnail/services-specialties-inc-ad-design.jpg?v=0799bd49",
     "order": 199
   },
@@ -2417,7 +2417,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "St. Michael’s",
     "url": "https://imageworksc.github.io/individual-portfolio/st-michaels-ad-design.html",
-    "thumb": "works/branding/ad-design/st-michaels/thumbnail/st-michaels-ad-design-thumb.jpg?v=a5259aa6",
+    "thumb": "works/branding/ad-design/st-michaels/thumbnail/st-michaels-ad-design-thumb.jpg?v=8f09aa25",
     "image": "works/branding/ad-design/st-michaels/thumbnail/st-michaels-ad-design.jpg?v=af60bfd8",
     "order": 200
   },
@@ -2447,7 +2447,7 @@ window.IWC_WORKS = [
     "type": "Ad design",
     "client": "Tisseront Orthodontics",
     "url": "https://imageworksc.github.io/individual-portfolio/tisseront-orthodontics-ad-design.html",
-    "thumb": "works/branding/ad-design/tisseront-orthodontics/thumbnail/tisseront-orthodontics-ad-design-thumb.jpg?v=2a71e3fc",
+    "thumb": "works/branding/ad-design/tisseront-orthodontics/thumbnail/tisseront-orthodontics-ad-design-thumb.jpg?v=4a16bd84",
     "image": "works/branding/ad-design/tisseront-orthodontics/thumbnail/tisseront-orthodontics-ad-design.jpg?v=a14f9380",
     "order": 203
   },
@@ -2457,7 +2457,7 @@ window.IWC_WORKS = [
     "type": "Signage & wall art",
     "client": "Audit Pro",
     "url": "https://imageworksc.github.io/individual-portfolio/audit-pro-signage-and-wall-art.html",
-    "thumb": "works/branding/signage-and-wall-art/audit-pro/thumbnail/audit-pro-signage-and-wall-art-thumb.jpg?v=a20edb45",
+    "thumb": "works/branding/signage-and-wall-art/audit-pro/thumbnail/audit-pro-signage-and-wall-art-thumb.jpg?v=18154b01",
     "image": "works/branding/signage-and-wall-art/audit-pro/thumbnail/audit-pro-signage-and-wall-art.jpg?v=f6e7b941",
     "order": 204
   },
@@ -2487,7 +2487,7 @@ window.IWC_WORKS = [
     "type": "Signage & wall art",
     "client": "JRC Integrated Systems",
     "url": "https://imageworksc.github.io/individual-portfolio/jrc-integrated-systems-signage-and-wall-art.html",
-    "thumb": "works/branding/signage-and-wall-art/jrc-integrated-systems/thumbnail/jrc-integrated-systems-signage-and-wall-art-thumb.jpg?v=5980eda1",
+    "thumb": "works/branding/signage-and-wall-art/jrc-integrated-systems/thumbnail/jrc-integrated-systems-signage-and-wall-art-thumb.jpg?v=b8d23db0",
     "image": "works/branding/signage-and-wall-art/jrc-integrated-systems/thumbnail/jrc-integrated-systems-signage-and-wall-art.jpg?v=ca4301fc",
     "order": 207
   },
@@ -2497,7 +2497,7 @@ window.IWC_WORKS = [
     "type": "Signage & wall art",
     "client": "Silk Vision",
     "url": "https://imageworksc.github.io/individual-portfolio/silk-vision-signage-and-wall-art.html",
-    "thumb": "works/branding/signage-and-wall-art/silk-vision/thumbnail/silk-vision-signage-and-wall-art-thumb.jpg?v=2006e1b0",
+    "thumb": "works/branding/signage-and-wall-art/silk-vision/thumbnail/silk-vision-signage-and-wall-art-thumb.jpg?v=df3ec127",
     "image": "works/branding/signage-and-wall-art/silk-vision/thumbnail/silk-vision-signage-and-wall-art.jpg?v=710e8074",
     "order": 208
   },
@@ -2537,7 +2537,7 @@ window.IWC_WORKS = [
     "type": "Social media",
     "client": "Mason Dixon Animal Emergency Hospital",
     "url": "https://imageworksc.github.io/individual-portfolio/mason-dixon-animal-emergency-hospital-social-media.html",
-    "thumb": "works/social/social-media/mason-dixon-animal-emergency-hospital/thumbnail/mason-dixon-animal-emergency-hospital-social-media-thumb.jpg?v=32cc92e6",
+    "thumb": "works/social/social-media/mason-dixon-animal-emergency-hospital/thumbnail/mason-dixon-animal-emergency-hospital-social-media-thumb.jpg?v=171eb75f",
     "image": "works/social/social-media/mason-dixon-animal-emergency-hospital/thumbnail/mason-dixon-animal-emergency-hospital-social-media.jpg?v=dbcfd881",
     "order": 102
   },
@@ -2567,7 +2567,7 @@ window.IWC_WORKS = [
     "type": "Social media",
     "client": "Team Sideline",
     "url": "https://imageworksc.github.io/individual-portfolio/team-sideline-social-media.html",
-    "thumb": "works/social/social-media/team-sideline/thumbnail/team-sideline-social-media-thumb.jpg?v=e29c681d",
+    "thumb": "works/social/social-media/team-sideline/thumbnail/team-sideline-social-media-thumb.jpg?v=d0ea5d6e",
     "image": "works/social/social-media/team-sideline/thumbnail/team-sideline-social-media.jpg?v=6f17e7da",
     "order": 105
   },
@@ -2577,7 +2577,7 @@ window.IWC_WORKS = [
     "type": "Social media",
     "client": "USA Nuclear",
     "url": "https://imageworksc.github.io/individual-portfolio/usa-nuclear-social-media.html",
-    "thumb": "works/social/social-media/usa-nuclear/thumbnail/usa-nuclear-social-media-thumb.jpg?v=7d98819e",
+    "thumb": "works/social/social-media/usa-nuclear/thumbnail/usa-nuclear-social-media-thumb.jpg?v=de59a1d1",
     "image": "works/social/social-media/usa-nuclear/thumbnail/usa-nuclear-social-media.jpg?v=8bbc2695",
     "order": 106
   }
